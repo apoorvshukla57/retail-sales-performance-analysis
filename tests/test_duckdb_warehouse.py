@@ -9,6 +9,187 @@ import duckdb
 import pandas as pd
 import pytest
 
+from src.analysis.revenue_analysis import (
+    analyze_revenue_over_time,
+    decompose_revenue_change,
+    revenue_summary,
+)
+
+
+def test_python_revenue_metrics_match_duckdb_monthly_view(
+    tmp_path,
+    realistic_analytical_df,
+):
+    """Python monthly metrics must reconcile with DuckDB reporting."""
+    db_path = tmp_path / "revenue_integration.duckdb"
+
+    build_duckdb_warehouse(
+        realistic_analytical_df,
+        db_path=db_path,
+    )
+
+    duckdb_monthly = query_view(
+        "vw_monthly_sales_performance",
+        db_path=db_path,
+    )
+
+    python_monthly = analyze_revenue_over_time(
+        realistic_analytical_df,
+    )
+
+    comparison = duckdb_monthly.merge(
+        python_monthly,
+        left_on="sales_month",
+        right_on="sales_period",
+        suffixes=("_duckdb", "_python"),
+        validate="one_to_one",
+    )
+
+    assert len(comparison) == 2
+
+    for metric in [
+        "standard_sales_revenue",
+        "standard_sales_order_count",
+        "standard_sales_units",
+    ]:
+        assert comparison[f"{metric}_duckdb"].tolist() == pytest.approx(
+            comparison[f"{metric}_python"].tolist()
+        )
+
+    assert comparison["average_order_value_duckdb"].tolist() == pytest.approx(
+        comparison["average_order_value_python"].tolist()
+    )
+
+    assert comparison["average_selling_price_duckdb"].tolist() == pytest.approx(
+        comparison["average_selling_price_python"].tolist()
+    )
+
+
+def test_duckdb_monthly_revenue_matches_expected_values(
+    tmp_path,
+    realistic_analytical_df,
+):
+    """Verify monthly revenue metrics against known fixture values."""
+    db_path = tmp_path / "monthly_revenue.duckdb"
+
+    build_duckdb_warehouse(
+        realistic_analytical_df,
+        db_path=db_path,
+    )
+
+    monthly = query_view(
+        "vw_monthly_sales_performance",
+        db_path=db_path,
+    ).sort_values("sales_month").reset_index(drop=True)
+
+    assert monthly["standard_sales_revenue"].tolist() == pytest.approx(
+        [38.0, 29.0]
+    )
+
+    assert monthly["standard_sales_order_count"].tolist() == [2, 2]
+
+    assert monthly["standard_sales_units"].tolist() == pytest.approx(
+        [7.0, 4.0]
+    )
+
+    assert monthly["average_order_value"].tolist() == pytest.approx(
+        [19.0, 14.5]
+    )
+
+    assert monthly["average_selling_price"].tolist() == pytest.approx(
+        [38.0 / 7.0, 29.0 / 4.0]
+    )
+
+    assert monthly["sales_month"].dt.strftime("%Y-%m").tolist() == [
+        "2009-12",
+        "2010-01",
+    ]
+
+
+def test_duckdb_revenue_change_decomposition_reconciles(
+    tmp_path,
+    realistic_analytical_df,
+):
+    """Shapley contributions must reconcile with warehouse revenue change."""
+    db_path = tmp_path / "revenue_decomposition.duckdb"
+
+    build_duckdb_warehouse(
+        realistic_analytical_df,
+        db_path=db_path,
+    )
+
+    monthly = query_view(
+        "vw_monthly_sales_performance",
+        db_path=db_path,
+    )
+
+    decomposition = decompose_revenue_change(monthly)
+
+    assert len(decomposition) == 1
+
+    result = decomposition.iloc[0]
+
+    assert result["decomposition_status"] == "calculated"
+
+    assert result["previous_revenue"] == pytest.approx(38.0)
+
+    assert result["current_revenue"] == pytest.approx(29.0)
+
+    assert result["revenue_change"] == pytest.approx(-9.0)
+
+    assert (
+        result["order_volume_contribution"]
+        + result["units_per_order_contribution"]
+        + result["average_selling_price_contribution"]
+    ) == pytest.approx(-9.0)
+
+
+def test_overall_distinct_orders_are_not_monthly_order_sum(
+    tmp_path,
+    realistic_analytical_df,
+):
+    """An invoice spanning two months must count once overall."""
+    db_path = tmp_path / "cross_month_orders.duckdb"
+
+    cross_month_row = realistic_analytical_df.loc[
+        realistic_analytical_df["Invoice"].eq("INV001")
+        & realistic_analytical_df["is_standard_sale"]
+    ].iloc[[0]].copy()
+
+    # Represent another line for the same invoice in the following month.
+    cross_month_row["InvoiceDate"] = pd.Timestamp("2010-01-10 10:00:00")
+    cross_month_row["Quantity"] = 1
+    cross_month_row["Price"] = 5.0
+    cross_month_row["line_value"] = 5.0
+    cross_month_row["standard_sales_value"] = 5.0
+
+    extended_df = pd.concat(
+        [realistic_analytical_df, cross_month_row],
+        ignore_index=True,
+    )
+
+    build_duckdb_warehouse(
+        extended_df,
+        db_path=db_path,
+    )
+
+    monthly = query_view(
+        "vw_monthly_sales_performance",
+        db_path=db_path,
+    )
+
+    overall = revenue_summary(extended_df)
+
+    # INV001 appears in both December and January.
+    assert monthly["standard_sales_order_count"].sum() == 5
+
+    # It must only count once in the overall distinct invoice count.
+    assert overall["standard_sales_order_count"] == 4
+
+    assert overall["standard_sales_revenue"] == pytest.approx(72.0)
+
+    assert overall["standard_sales_units"] == pytest.approx(12.0)
+
 from src.transformations.prepare_analytical_data import prepare_analytical_data
 from src.warehouse.duckdb_warehouse import (
     FACT_TABLE_NAME,
