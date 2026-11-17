@@ -1,0 +1,528 @@
+{
+    "dataset": {
+        "row_count": 1067371,
+        "column_count": 10,
+        "columns": [
+            "Invoice",
+            "StockCode",
+            "Description",
+            "Quantity",
+            "InvoiceDate",
+            "Price",
+            "Customer ID",
+            "Country",
+            "source_sheet",
+            "source_year"
+        ],
+        "source_worksheets": [
+            "Year 2009-2010",
+            "Year 2010-2011"
+        ],
+        "source_years": [
+            "2009-2010",
+            "2010-2011"
+        ]
+    },
+    "missing_values": {
+        "total_missing_cells": 247389,
+        "overall": {
+            "Invoice": {
+                "missing_count": 0,
+                "missing_percentage": 0.0
+            },
+            "StockCode": {
+                "missing_count": 0,
+                "missing_percentage": 0.0
+            },
+            "Description": {
+                "missing_count": 4382,
+                "missing_percentage": 0.4105
+            },
+            "Quantity": {
+                "missing_count": 0,
+                "missing_percentage": 0.0
+            },
+            "InvoiceDate": {
+                "missing_count": 0,
+                "missing_percentage": 0.0
+            },
+            "Price": {
+                "missing_count": 0,
+                "missing_percentage": 0.0
+            },
+            "Customer ID": {
+                "missing_count": 243007,
+                "missing_percentage": 22.7669
+            },
+            "Country": {
+                "missing_count": 0,
+                "missing_percentage": 0.0
+            }
+        },
+        "by_source_group": {
+            "source_sheet=Year 2009-2010 | source_year=2009-2010": {
+                "row_count": 525461,
+                "missing_values": {
+                    "Invoice": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "StockCode": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "Description": {
+                        "missing_count": 2928,
+                        "missing_percentage": 0.5572
+                    },
+                    "Quantity": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "InvoiceDate": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "Price": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "Customer ID": {
+                        "missing_count": 107927,
+                        "missing_percentage": 20.5395
+                    },
+                    "Country": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    }
+                }
+            },
+            "source_sheet=Year 2010-2011 | source_year=2010-2011": {
+                "row_count": 541910,
+                "missing_values": {
+                    "Invoice": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "StockCode": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "Description": {
+                        "missing_count": 1454,
+                        "missing_percentage": 0.2683
+                    },
+                    "Quantity": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "InvoiceDate": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "Price": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    },
+                    "Customer ID": {
+                        "missing_count": 135080,
+                        "missing_percentage": 24.9266
+                    },
+                    "Country": {
+                        "missing_count": 0,
+                        "missing_percentage": 0.0
+                    }
+                }
+            }
+        }
+    },
+    "duplicates": {
+        "business_columns": {
+            "columns_compared": [
+                "Invoice",
+                "StockCode",
+                "Description",
+                "Quantity",
+                "InvoiceDate",
+                "Price",
+                "Customer ID",
+                "Country"
+            ],
+            "rows_in_duplicate_groups": 67242,
+            "excess_duplicate_rows": 34335,
+            "duplicate_groups": 32907
+        },
+        "all_columns_including_provenance": {
+            "rows_in_duplicate_groups": 23430,
+            "excess_duplicate_rows": 12133
+        },
+        "interpretation": "Duplicate counts are descriptive only. No rows are removed. Repeated invoice numbers alone are not treated as duplicates."
+    },
+    "quantity_and_cancellations": {
+        "total_rows": 1067371,
+        "negative_quantity_rows": 22950,
+        "zero_quantity_rows": 0,
+        "cancellation_invoice_rows": 19494,
+        "cancellation_rows_with_negative_quantity": 19493,
+        "cancellation_rows_without_negative_quantity": 1,
+        "negative_quantity_rows_without_cancellation_prefix": 3457,
+        "negative_quantity_range": {
+            "minimum": -80995.0,
+            "maximum": -1.0
+        },
+        "negative_quantity_without_prefix_examples": [
+            {
+                "Invoice": 489464,
+                "StockCode": 21733,
+                "Description": "85123a mixed",
+                "Quantity": -96,
+                "InvoiceDate": "2009-12-01T10:52:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489463,
+                "StockCode": 71477,
+                "Description": "short",
+                "Quantity": -240,
+                "InvoiceDate": "2009-12-01T10:52:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489467,
+                "StockCode": "85123A",
+                "Description": "21733 mixed",
+                "Quantity": -192,
+                "InvoiceDate": "2009-12-01T10:53:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489521,
+                "StockCode": 21646,
+                "Description": null,
+                "Quantity": -50,
+                "InvoiceDate": "2009-12-01T11:44:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489655,
+                "StockCode": 20683,
+                "Description": null,
+                "Quantity": -44,
+                "InvoiceDate": "2009-12-01T17:26:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489660,
+                "StockCode": 35956,
+                "Description": "lost",
+                "Quantity": -1043,
+                "InvoiceDate": "2009-12-01T17:43:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489663,
+                "StockCode": "35605A",
+                "Description": "damages",
+                "Quantity": -117,
+                "InvoiceDate": "2009-12-01T18:02:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489806,
+                "StockCode": 18010,
+                "Description": null,
+                "Quantity": -770,
+                "InvoiceDate": "2009-12-02T12:42:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489820,
+                "StockCode": 21133,
+                "Description": "invcd as 84879?",
+                "Quantity": -720,
+                "InvoiceDate": "2009-12-02T13:23:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489821,
+                "StockCode": "85049G",
+                "Description": null,
+                "Quantity": -240,
+                "InvoiceDate": "2009-12-02T13:25:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            }
+        ],
+        "cancellation_without_negative_quantity_examples": [
+            {
+                "Invoice": "C496350",
+                "StockCode": "M",
+                "Description": "Manual",
+                "Quantity": 1,
+                "InvoiceDate": "2010-02-01T08:24:00",
+                "Price": 373.57,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            }
+        ]
+    },
+    "prices": {
+        "negative_price_rows": 5,
+        "zero_price_rows": 6202,
+        "positive_price_rows": 1061164,
+        "unparseable_price_rows": 0,
+        "price_range": {
+            "minimum": -53594.36,
+            "maximum": 38970.0
+        },
+        "negative_price_examples": [
+            {
+                "Invoice": "A506401",
+                "StockCode": "B",
+                "Description": "Adjust bad debt",
+                "Quantity": 1,
+                "InvoiceDate": "2010-04-29T13:36:00",
+                "Price": -53594.36,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": "A516228",
+                "StockCode": "B",
+                "Description": "Adjust bad debt",
+                "Quantity": 1,
+                "InvoiceDate": "2010-07-19T11:24:00",
+                "Price": -44031.79,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": "A528059",
+                "StockCode": "B",
+                "Description": "Adjust bad debt",
+                "Quantity": 1,
+                "InvoiceDate": "2010-10-20T12:04:00",
+                "Price": -38925.87,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": "A563186",
+                "StockCode": "B",
+                "Description": "Adjust bad debt",
+                "Quantity": 1,
+                "InvoiceDate": "2011-08-12T14:51:00",
+                "Price": -11062.06,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2010-2011",
+                "source_year": "2010-2011"
+            },
+            {
+                "Invoice": "A563187",
+                "StockCode": "B",
+                "Description": "Adjust bad debt",
+                "Quantity": 1,
+                "InvoiceDate": "2011-08-12T14:52:00",
+                "Price": -11062.06,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2010-2011",
+                "source_year": "2010-2011"
+            }
+        ],
+        "zero_price_examples": [
+            {
+                "Invoice": 489464,
+                "StockCode": 21733,
+                "Description": "85123a mixed",
+                "Quantity": -96,
+                "InvoiceDate": "2009-12-01T10:52:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489463,
+                "StockCode": 71477,
+                "Description": "short",
+                "Quantity": -240,
+                "InvoiceDate": "2009-12-01T10:52:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489467,
+                "StockCode": "85123A",
+                "Description": "21733 mixed",
+                "Quantity": -192,
+                "InvoiceDate": "2009-12-01T10:53:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489521,
+                "StockCode": 21646,
+                "Description": null,
+                "Quantity": -50,
+                "InvoiceDate": "2009-12-01T11:44:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489655,
+                "StockCode": 20683,
+                "Description": null,
+                "Quantity": -44,
+                "InvoiceDate": "2009-12-01T17:26:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489659,
+                "StockCode": 21350,
+                "Description": null,
+                "Quantity": 230,
+                "InvoiceDate": "2009-12-01T17:39:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489660,
+                "StockCode": 35956,
+                "Description": "lost",
+                "Quantity": -1043,
+                "InvoiceDate": "2009-12-01T17:43:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489663,
+                "StockCode": "35605A",
+                "Description": "damages",
+                "Quantity": -117,
+                "InvoiceDate": "2009-12-01T18:02:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489781,
+                "StockCode": 84292,
+                "Description": null,
+                "Quantity": 17,
+                "InvoiceDate": "2009-12-02T11:45:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            },
+            {
+                "Invoice": 489806,
+                "StockCode": 18010,
+                "Description": null,
+                "Quantity": -770,
+                "InvoiceDate": "2009-12-02T12:42:00",
+                "Price": 0.0,
+                "Customer ID": null,
+                "Country": "United Kingdom",
+                "source_sheet": "Year 2009-2010",
+                "source_year": "2009-2010"
+            }
+        ]
+    },
+    "source_groups": {
+        "available": true,
+        "groups": {
+            "source_sheet=Year 2009-2010 | source_year=2009-2010": {
+                "row_count": 525461,
+                "distinct_invoice_count": 28816,
+                "missing_customer_id_rows": 107927,
+                "negative_quantity_rows": 12326,
+                "negative_price_rows": 3,
+                "date_minimum": "2009-12-01T07:45:00",
+                "date_maximum": "2010-12-09T20:01:00"
+            },
+            "source_sheet=Year 2010-2011 | source_year=2010-2011": {
+                "row_count": 541910,
+                "distinct_invoice_count": 25900,
+                "missing_customer_id_rows": 135080,
+                "negative_quantity_rows": 10624,
+                "negative_price_rows": 2,
+                "date_minimum": "2010-12-01T08:26:00",
+                "date_maximum": "2011-12-09T12:50:00"
+            }
+        }
+    },
+    "cleaning_decisions": "No records were deleted, filled, standardised, or modified. Review the findings before defining cleaning rules."
+}

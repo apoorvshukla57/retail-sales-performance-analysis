@@ -1,0 +1,1 @@
+"""Pipeline orchestration for retail sales analysis."""

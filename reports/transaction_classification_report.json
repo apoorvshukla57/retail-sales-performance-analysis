@@ -1,0 +1,48 @@
+{
+    "total_rows": 1044848,
+    "category_count": 8,
+    "categories": {
+        "accounting_adjustment": {
+            "row_count": 6,
+            "line_value": -147614.08,
+            "standard_sales_value": 0.0
+        },
+        "cancellation_invoice": {
+            "row_count": 19165,
+            "line_value": -1465303.66,
+            "standard_sales_value": 0.0
+        },
+        "negative_quantity_non_cancellation": {
+            "row_count": 3393,
+            "line_value": 0.0,
+            "standard_sales_value": 0.0
+        },
+        "zero_quantity": {
+            "row_count": 0,
+            "line_value": null,
+            "standard_sales_value": null
+        },
+        "negative_price": {
+            "row_count": 0,
+            "line_value": null,
+            "standard_sales_value": null
+        },
+        "zero_price": {
+            "row_count": 2631,
+            "line_value": 0.0,
+            "standard_sales_value": 0.0
+        },
+        "standard_sale": {
+            "row_count": 1019653,
+            "line_value": 20522679.858,
+            "standard_sales_value": 20522679.858
+        },
+        "other_unclassified": {
+            "row_count": 0,
+            "line_value": null,
+            "standard_sales_value": null
+        }
+    },
+    "total_line_value": 18909762.118,
+    "total_standard_sales_value": 20522679.858000003
+}

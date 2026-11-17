@@ -1,0 +1,175 @@
+{
+    "total_rows": 1067371,
+    "total_columns": 10,
+    "passed": true,
+    "should_block_pipeline": false,
+    "summary": {
+        "passed_checks": 9,
+        "warnings": 5,
+        "errors": 0,
+        "critical_failures": 0
+    },
+    "checks": [
+        {
+            "name": "required_columns",
+            "status": "passed",
+            "critical": false,
+            "message": "All required columns are present.",
+            "details": {
+                "required_column_count": 8
+            }
+        },
+        {
+            "name": "empty_dataframe",
+            "status": "passed",
+            "critical": false,
+            "message": "The DataFrame contains records.",
+            "details": {
+                "total_rows": 1067371
+            }
+        },
+        {
+            "name": "missing_values",
+            "status": "warning",
+            "critical": false,
+            "message": "Missing values were detected.",
+            "details": {
+                "total_missing_values": 247389,
+                "missing_by_column": {
+                    "Description": 4382,
+                    "Customer ID": 243007
+                },
+                "unavailable_columns": [],
+                "missing_customer_id": 243007,
+                "missing_description": 4382
+            }
+        },
+        {
+            "name": "exact_duplicates",
+            "status": "warning",
+            "critical": false,
+            "message": "Exact duplicate rows were detected.",
+            "details": {
+                "duplicate_count": 12133,
+                "total_rows": 1067371
+            }
+        },
+        {
+            "name": "numeric_parsing_Quantity",
+            "status": "passed",
+            "critical": false,
+            "message": "Numeric values in Quantity are parseable.",
+            "details": {
+                "column": "Quantity",
+                "invalid_count": 0
+            }
+        },
+        {
+            "name": "numeric_parsing_Price",
+            "status": "passed",
+            "critical": false,
+            "message": "Numeric values in Price are parseable.",
+            "details": {
+                "column": "Price",
+                "invalid_count": 0
+            }
+        },
+        {
+            "name": "numeric_parsing_Customer ID",
+            "status": "passed",
+            "critical": false,
+            "message": "Numeric values in Customer ID are parseable.",
+            "details": {
+                "column": "Customer ID",
+                "invalid_count": 0
+            }
+        },
+        {
+            "name": "date_parsing_InvoiceDate",
+            "status": "passed",
+            "critical": false,
+            "message": "Date values in InvoiceDate are parseable.",
+            "details": {
+                "column": "InvoiceDate",
+                "invalid_count": 0
+            }
+        },
+        {
+            "name": "column_data_types",
+            "status": "passed",
+            "critical": false,
+            "message": "Column data types were recorded.",
+            "details": {
+                "column_data_types": {
+                    "Invoice": "object",
+                    "StockCode": "object",
+                    "Description": "object",
+                    "Quantity": "int64",
+                    "InvoiceDate": "datetime64[us]",
+                    "Price": "float64",
+                    "Customer ID": "float64",
+                    "Country": "str",
+                    "source_sheet": "str",
+                    "source_year": "str"
+                }
+            }
+        },
+        {
+            "name": "quantity_values",
+            "status": "warning",
+            "critical": false,
+            "message": "Negative or zero quantities were detected.",
+            "details": {
+                "negative_count": 22950,
+                "zero_count": 0,
+                "minimum_quantity": -80995,
+                "maximum_quantity": 80995
+            }
+        },
+        {
+            "name": "price_values",
+            "status": "warning",
+            "critical": false,
+            "message": "Negative or zero prices were detected.",
+            "details": {
+                "negative_count": 5,
+                "zero_count": 6202,
+                "minimum_price": -53594.36,
+                "maximum_price": 38970.0
+            }
+        },
+        {
+            "name": "cancellation_invoice_prefix",
+            "status": "warning",
+            "critical": false,
+            "message": "Cancellation invoices were identified.",
+            "details": {
+                "cancellation_invoice_row_count": 19494,
+                "cancellation_invoice_count": 8292
+            }
+        },
+        {
+            "name": "cancellation_quantity_relationship",
+            "status": "passed",
+            "critical": false,
+            "message": "Cancellation invoices and negative quantities were compared.",
+            "details": {
+                "cancellation_rows_with_negative_quantity": 19493,
+                "cancellation_rows_without_negative_quantity": 1,
+                "negative_quantity_rows_without_cancellation_prefix": 3457
+            }
+        },
+        {
+            "name": "invoice_date_range",
+            "status": "passed",
+            "critical": false,
+            "message": "Invoice date range was identified.",
+            "details": {
+                "minimum_date": "2009-12-01T07:45:00",
+                "maximum_date": "2011-12-09T12:50:00",
+                "valid_date_count": 1067371,
+                "invalid_or_missing_date_count": 0
+            }
+        }
+    ]
+}

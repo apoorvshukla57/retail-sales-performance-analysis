@@ -1,0 +1,11 @@
+pandas
+pyarrow
+openpyxl
+duckdb
+sqlalchemy
+python-dotenv
+pydantic
+pytest
+matplotlib
+seaborn
+jupyter

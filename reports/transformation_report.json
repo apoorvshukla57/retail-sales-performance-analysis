@@ -1,0 +1,82 @@
+{
+    "rows_before": 1067371,
+    "rows_after": 1044848,
+    "rows_removed": 22523,
+    "preferred_source": "Year 2009-2010",
+    "excluded_source": "Year 2010-2011",
+    "overlap_start": "2010-12-01 00:00:00",
+    "overlap_end": "2010-12-09 23:59:59",
+    "shared_business_record_groups": 22202,
+    "overlap_rows_removed": 22523,
+    "within_source_duplicate_excess_before": {
+        "Year 2009-2010": 6865,
+        "Year 2010-2011": 5268
+    },
+    "within_source_duplicate_excess_after": {
+        "Year 2009-2010": 6865,
+        "Year 2010-2011": 4947
+    },
+    "remaining_within_source_duplicate_excess": 11812,
+    "standardization": {
+        "rows_before": 1044848,
+        "rows_after": 1044848,
+        "rows_removed": 0,
+        "identifier_columns": [
+            "Invoice",
+            "StockCode"
+        ],
+        "numeric_columns": [
+            "Quantity",
+            "Price",
+            "Customer ID"
+        ],
+        "date_columns": [
+            "InvoiceDate"
+        ],
+        "text_columns": [
+            "Description",
+            "Country"
+        ],
+        "business_flags_created": [
+            "is_cancellation_invoice",
+            "is_negative_quantity",
+            "is_zero_quantity",
+            "is_negative_price",
+            "is_zero_price",
+            "is_missing_customer",
+            "is_missing_description",
+            "is_accounting_adjustment"
+        ]
+    },
+    "rows_flagged_as_duplicates": 22813,
+    "remaining_duplicate_excess": 11812,
+    "duplicate_flagging": {
+        "rows_processed": 1044848,
+        "rows_flagged": 22813,
+        "excess_duplicate_occurrences": 11812,
+        "duplicate_key_columns": [
+            "Invoice",
+            "StockCode",
+            "Description",
+            "Quantity",
+            "InvoiceDate",
+            "Price",
+            "Customer ID",
+            "Country",
+            "source_sheet"
+        ],
+        "duplicates_deleted": 0
+    },
+    "analytical_preparation": {
+        "rows_before": 1044848,
+        "rows_after": 1044848,
+        "rows_removed": 0,
+        "transaction_categories": 8,
+        "standard_sale_rows": 1019653,
+        "financial_columns_created": [
+            "line_value",
+            "standard_sales_value"
+        ],
+        "transaction_category_column": "transaction_category"
+    }
+}

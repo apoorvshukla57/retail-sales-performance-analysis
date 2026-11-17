@@ -1,0 +1,42 @@
+{
+    "database_path": "C:\\project_04\\retail-sales-performance-analysis\\data\\warehouse\\retail_analytics.duckdb",
+    "fact_table_name": "fact_retail_transactions",
+    "views_created": [
+        "vw_monthly_sales_performance",
+        "vw_country_sales_performance",
+        "vw_product_sales_performance",
+        "vw_transaction_category_summary"
+    ],
+    "total_rows": 1044848,
+    "distinct_invoice_count": 53628,
+    "standard_sales_value": 20522679.85798358,
+    "signed_line_value": 18909762.11799573,
+    "category_reconciliation": {
+        "accounting_adjustment": {
+            "row_count": 6,
+            "signed_line_value": -147614.08,
+            "standard_sales_value": 0.0
+        },
+        "cancellation_invoice": {
+            "row_count": 19165,
+            "signed_line_value": -1465303.659999925,
+            "standard_sales_value": 0.0
+        },
+        "negative_quantity_non_cancellation": {
+            "row_count": 3393,
+            "signed_line_value": 0.0,
+            "standard_sales_value": 0.0
+        },
+        "standard_sale": {
+            "row_count": 1019653,
+            "signed_line_value": 20522679.85798358,
+            "standard_sales_value": 20522679.85798358
+        },
+        "zero_price": {
+            "row_count": 2631,
+            "signed_line_value": 0.0,
+            "standard_sales_value": 0.0
+        }
+    },
+    "reconciled": true
+}
