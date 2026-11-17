@@ -12,8 +12,8 @@ data/marts/*
 !data/staging/README.md
 
 # Warehouse databases
-data/warehouse/*.duckdb
-data/warehouse/*.duckdb.wal
+*.duckdb
+*.duckdb.wal
 
 # Database files
 *.db
