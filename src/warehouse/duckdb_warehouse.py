@@ -623,12 +623,39 @@ def build_duckdb_warehouse(
         # Verify row count after commit
         actual_count = conn.execute(f"SELECT COUNT(*) FROM {FACT_TABLE_NAME}").fetchone()[0]
 
+        # Build category-level reconciliation details.
+        category_reconciliation = {
+            item["transaction_category"]: {
+                "row_count": int(item["row_count"]),
+                "standard_sales_value": float(
+                    item["standard_sales_value"]
+                ),
+                "signed_line_value": float(
+                    item["signed_line_value"]
+                ),
+            }
+            for item in python_metrics["category_summary"]
+        }
+
+        # Build the complete warehouse audit report.
         report = {
             "database_path": db_path_str,
             "fact_table_name": FACT_TABLE_NAME,
             "total_rows": int(actual_count),
+            "distinct_invoice_count": int(
+                conn.execute(
+                    f'SELECT COUNT(DISTINCT "Invoice") '
+                    f'FROM {FACT_TABLE_NAME}'
+                ).fetchone()[0]
+            ),
             "views_created": VIEW_NAMES.copy(),
-            "standard_sales_value": python_metrics["standard_sales_value"],
+            "standard_sales_value": float(
+                python_metrics["standard_sales_value"]
+            ),
+            "signed_line_value": float(
+                python_metrics["total_line_value"]
+            ),
+            "category_reconciliation": category_reconciliation,
             "reconciled": True,
         }
 
