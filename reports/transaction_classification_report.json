@@ -43,6 +43,31 @@
             "standard_sales_value": null
         }
     },
+    "stock_code_types": {
+        "merchandise": {
+            "row_count": 1039934,
+            "standard_sales_value": 19747513.388,
+            "merchandise_sales_value": 19747513.388
+        },
+        "manual": {
+            "row_count": 1403,
+            "standard_sales_value": 339629.94,
+            "merchandise_sales_value": 0.0
+        },
+        "postage": {
+            "row_count": 3511,
+            "standard_sales_value": 435536.53,
+            "merchandise_sales_value": 0.0
+        },
+        "unclassified": {
+            "row_count": 0,
+            "standard_sales_value": null,
+            "merchandise_sales_value": null
+        }
+    },
+    "merchandise_sale_line_count": 1015526,
     "total_line_value": 18909762.118,
-    "total_standard_sales_value": 20522679.858000003
+    "total_standard_sales_value": 20522679.858000003,
+    "total_merchandise_quantity": 11222631.0,
+    "total_merchandise_sales_value": 19747513.388
 }

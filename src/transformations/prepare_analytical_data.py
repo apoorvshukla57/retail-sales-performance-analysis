@@ -5,8 +5,11 @@ This module prepares standardised Online Retail II data for downstream
 sales analysis.
 
 It preserves all input rows and source columns. Transaction categories
-are mutually exclusive, while the signed line value is retained for
+are mutually exclusive, while signed line values are retained for
 every transaction with valid quantity and price values.
+
+Special stock codes (M, DOT, POST) remain standard sales when eligible,
+but are excluded from merchandise sales reporting.
 """
 
 from typing import Any, Dict, Tuple
@@ -33,11 +36,30 @@ TRANSACTION_CATEGORIES = [
     "other_unclassified",
 ]
 
+# Special codes are retained in standard sales but excluded from
+# ordinary merchandise reporting.
+SPECIAL_STOCK_CODES = {
+    "M": "manual",
+    "DOT": "postage",
+    "POST": "postage",
+}
+
+STOCK_CODE_TYPES = [
+    "merchandise",
+    "manual",
+    "postage",
+    "unclassified",
+]
+
 OUTPUT_COLUMNS = [
     "transaction_category",
     "is_standard_sale",
+    "stock_code_type",
+    "is_merchandise_sale",
     "line_value",
     "standard_sales_value",
+    "merchandise_quantity",
+    "merchandise_sales_value",
 ]
 
 
@@ -84,12 +106,21 @@ def _validate_input(df: pd.DataFrame) -> None:
 def classify_transactions(
     df: pd.DataFrame,
 ) -> pd.DataFrame:
-    """Assign exactly one primary category to every transaction.
+    """Assign transaction and stock-code classifications.
 
-    Classification precedence:
+    Transaction classification precedence:
     accounting adjustment > cancellation invoice >
     negative quantity > zero quantity > negative price >
     zero price > standard sale > other.
+
+    Stock-code classification:
+    M -> manual
+    DOT, POST -> postage
+    Other nonblank codes -> merchandise
+    Missing or blank codes -> unclassified
+
+    A merchandise sale must be both a standard sale and have a
+    merchandise stock code.
 
     The input DataFrame is never modified.
     """
@@ -127,9 +158,7 @@ def classify_transactions(
         & description.eq("adjust bad debt").fillna(False)
     )
 
-    is_cancellation = (
-        invoice.str.startswith("C", na=False)
-    )
+    is_cancellation = invoice.str.startswith("C", na=False)
 
     is_negative_quantity = quantity.lt(0).fillna(False)
     is_zero_quantity = quantity.eq(0).fillna(False)
@@ -141,7 +170,7 @@ def classify_transactions(
         & price.gt(0).fillna(False)
     )
 
-    # Start with the lowest-priority category.
+    # Start with the lowest-priority transaction category.
     category = pd.Series(
         "other_unclassified",
         index=result.index,
@@ -164,9 +193,33 @@ def classify_transactions(
     result["transaction_category"] = category
 
     result["is_standard_sale"] = (
-        category.eq("standard_sale")
-        .astype(bool)
+        category.eq("standard_sale").astype(bool)
     )
+
+    # Classify stock codes independently from transaction categories.
+    # This allows special-code transactions to remain standard sales
+    # without being counted as ordinary merchandise.
+    valid_stock_code = stock_code.notna() & stock_code.ne("")
+
+    stock_code_type = pd.Series(
+        "unclassified",
+        index=result.index,
+        dtype="string",
+    )
+
+    stock_code_type.loc[valid_stock_code] = "merchandise"
+
+    for special_code, code_type in SPECIAL_STOCK_CODES.items():
+        stock_code_type.loc[
+            stock_code.eq(special_code).fillna(False)
+        ] = code_type
+
+    result["stock_code_type"] = stock_code_type
+
+    result["is_merchandise_sale"] = (
+        result["is_standard_sale"]
+        & result["stock_code_type"].eq("merchandise")
+    ).astype(bool)
 
     return result
 
@@ -174,7 +227,7 @@ def classify_transactions(
 def calculate_line_values(
     df: pd.DataFrame,
 ) -> pd.DataFrame:
-    """Calculate signed transaction and standard sales values.
+    """Calculate signed, standard-sales, and merchandise values.
 
     line_value:
         Quantity multiplied by Price. Preserves negative values.
@@ -183,7 +236,13 @@ def calculate_line_values(
         line_value for standard sales only; zero for all other
         transaction categories.
 
-    This function expects transaction_category to exist.
+    merchandise_quantity:
+        Quantity for eligible merchandise sales; zero otherwise.
+
+    merchandise_sales_value:
+        line_value for eligible merchandise sales; zero otherwise.
+
+    Special stock codes remain included in standard_sales_value.
     """
 
     required_columns = [
@@ -191,6 +250,8 @@ def calculate_line_values(
         "Price",
         "transaction_category",
         "is_standard_sale",
+        "stock_code_type",
+        "is_merchandise_sale",
     ]
 
     missing_columns = [
@@ -204,16 +265,28 @@ def calculate_line_values(
             f"Missing required columns: {missing_columns}"
         )
 
-    if "line_value" in df.columns or "standard_sales_value" in df.columns:
+    calculated_columns = [
+        "line_value",
+        "standard_sales_value",
+        "merchandise_quantity",
+        "merchandise_sales_value",
+    ]
+
+    existing_columns = [
+        column
+        for column in calculated_columns
+        if column in df.columns
+    ]
+
+    if existing_columns:
         raise ValueError(
-            "Input already contains calculated analytical value columns."
+            "Input already contains calculated analytical value "
+            f"columns: {existing_columns}"
         )
 
-    if not pd.api.types.is_numeric_dtype(df["Quantity"]):
-        raise TypeError("Quantity must be numeric.")
-
-    if not pd.api.types.is_numeric_dtype(df["Price"]):
-        raise TypeError("Price must be numeric.")
+    for column in ["Quantity", "Price"]:
+        if not pd.api.types.is_numeric_dtype(df[column]):
+            raise TypeError(f"{column} must be numeric.")
 
     result = df.copy()
 
@@ -224,6 +297,20 @@ def calculate_line_values(
     result["standard_sales_value"] = (
         result["line_value"].where(
             result["is_standard_sale"],
+            0.0,
+        )
+    )
+
+    result["merchandise_quantity"] = (
+        result["Quantity"].where(
+            result["is_merchandise_sale"],
+            0,
+        )
+    )
+
+    result["merchandise_sales_value"] = (
+        result["line_value"].where(
+            result["is_merchandise_sale"],
             0.0,
         )
     )
@@ -247,8 +334,12 @@ def build_classification_summary(
 
     required_columns = [
         "transaction_category",
+        "stock_code_type",
         "line_value",
         "standard_sales_value",
+        "is_merchandise_sale",
+        "merchandise_quantity",
+        "merchandise_sales_value",
     ]
 
     missing_columns = [
@@ -279,15 +370,40 @@ def build_classification_summary(
             ),
         }
 
+    stock_code_types = {}
+
+    for code_type in STOCK_CODE_TYPES:
+        subset = df.loc[df["stock_code_type"].eq(code_type)]
+
+        stock_code_types[code_type] = {
+            "row_count": int(len(subset)),
+            "standard_sales_value": _safe_float(
+                subset["standard_sales_value"].sum(min_count=1)
+            ),
+            "merchandise_sales_value": _safe_float(
+                subset["merchandise_sales_value"].sum(min_count=1)
+            ),
+        }
+
     return {
         "total_rows": int(len(df)),
         "category_count": len(TRANSACTION_CATEGORIES),
         "categories": categories,
+        "stock_code_types": stock_code_types,
+        "merchandise_sale_line_count": int(
+            df["is_merchandise_sale"].sum()
+        ),
         "total_line_value": _safe_float(
             df["line_value"].sum(min_count=1)
         ),
         "total_standard_sales_value": _safe_float(
             df["standard_sales_value"].sum(min_count=1)
+        ),
+        "total_merchandise_quantity": _safe_float(
+            df["merchandise_quantity"].sum(min_count=1)
+        ),
+        "total_merchandise_sales_value": _safe_float(
+            df["merchandise_sales_value"].sum(min_count=1)
         ),
     }
 
@@ -305,17 +421,13 @@ def prepare_analytical_data(
 
     classified_df = classify_transactions(df)
 
-    analytical_df = calculate_line_values(
-        classified_df
-    )
+    analytical_df = calculate_line_values(classified_df)
 
     if len(analytical_df) != len(df):
         raise RuntimeError(
             "Analytical preparation unexpectedly changed the row count."
         )
 
-    summary = build_classification_summary(
-        analytical_df
-    )
+    summary = build_classification_summary(analytical_df)
 
     return analytical_df, summary

@@ -266,11 +266,12 @@ def test_pipeline_builds_warehouse_report(
     assert warehouse_report["total_rows"] == len(result["analytical_df"])
     assert warehouse_report["database_path"] == ":memory:"
     assert set(warehouse_report["views_created"]) == {
-        "vw_monthly_sales_performance",
-        "vw_country_sales_performance",
-        "vw_product_sales_performance",
-        "vw_transaction_category_summary",
-    }
+    "vw_monthly_sales_performance",
+    "vw_country_sales_performance",
+    "vw_product_sales_performance",
+    "vw_transaction_category_summary",
+    "vw_stock_code_type_summary",
+}
 
 
 def test_pipeline_stops_when_critical_validation_fails(

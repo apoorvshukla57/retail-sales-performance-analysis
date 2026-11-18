@@ -278,3 +278,149 @@ def test_non_numeric_quantity_raises_error(transaction_data):
 
     with pytest.raises(TypeError, match="must be numeric"):
         classify_transactions(transaction_data)
+
+
+@pytest.fixture
+def stock_code_data():
+    """Create standard sales covering merchandise and special stock codes."""
+    return pd.DataFrame(
+        {
+            "Invoice": [
+                "A201",
+                "A202",
+                "A203",
+                "A204",
+                "A205",
+                "A206",
+            ],
+            "StockCode": [
+                "10001",
+                "M",
+                "DOT",
+                "POST",
+                None,
+                "",
+            ],
+            "Description": [
+                "Merchandise product",
+                "Manual adjustment",
+                "Dot postage",
+                "Postage",
+                "Missing stock code",
+                "Blank stock code",
+            ],
+            "Quantity": pd.Series(
+                [2, 3, 4, 5, 6, 7],
+                dtype="Int64",
+            ),
+            "Price": [
+                10.0,
+                10.0,
+                10.0,
+                10.0,
+                10.0,
+                10.0,
+            ],
+        }
+    )
+
+
+def test_stock_code_classification(stock_code_data):
+    result = classify_transactions(stock_code_data)
+
+    assert result["stock_code_type"].tolist() == [
+        "merchandise",
+        "manual",
+        "postage",
+        "postage",
+        "unclassified",
+        "unclassified",
+    ]
+
+
+def test_special_stock_codes_remain_standard_sales(
+    stock_code_data,
+):
+    result = classify_transactions(stock_code_data)
+
+    assert result["is_standard_sale"].all()
+
+    assert result["is_merchandise_sale"].tolist() == [
+        True,
+        False,
+        False,
+        False,
+        False,
+        False,
+    ]
+
+
+def test_merchandise_values_exclude_special_and_unclassified_codes(
+    stock_code_data,
+):
+    result, _ = prepare_analytical_data(stock_code_data)
+
+    assert result["standard_sales_value"].tolist() == [
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+    ]
+
+    assert result["merchandise_quantity"].tolist() == [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+    ]
+
+    assert result["merchandise_sales_value"].tolist() == [
+        20.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+    ]
+
+
+def test_stock_code_summary_counts_and_values(
+    stock_code_data,
+):
+    _, summary = prepare_analytical_data(stock_code_data)
+
+    assert summary["stock_code_types"]["merchandise"]["row_count"] == 1
+    assert summary["stock_code_types"]["manual"]["row_count"] == 1
+    assert summary["stock_code_types"]["postage"]["row_count"] == 2
+    assert summary["stock_code_types"]["unclassified"]["row_count"] == 2
+
+    assert summary["merchandise_sale_line_count"] == 1
+
+    assert summary["total_standard_sales_value"] == pytest.approx(270.0)
+    assert summary["total_merchandise_quantity"] == pytest.approx(2.0)
+    assert summary["total_merchandise_sales_value"] == pytest.approx(20.0)
+
+
+def test_stock_code_classification_preserves_all_rows(
+    stock_code_data,
+):
+    result, _ = prepare_analytical_data(stock_code_data)
+
+    assert len(result) == len(stock_code_data)
+
+
+def test_stock_code_classification_does_not_modify_input(
+    stock_code_data,
+):
+    original = stock_code_data.copy(deep=True)
+
+    prepare_analytical_data(stock_code_data)
+
+    pd.testing.assert_frame_equal(
+        stock_code_data,
+        original,
+    )

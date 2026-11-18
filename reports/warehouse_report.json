@@ -7,35 +7,72 @@
         "vw_monthly_sales_performance",
         "vw_country_sales_performance",
         "vw_product_sales_performance",
-        "vw_transaction_category_summary"
+        "vw_transaction_category_summary",
+        "vw_stock_code_type_summary"
     ],
-    "standard_sales_value": 20522679.858,
+    "standard_sales_value": 20522679.858000003,
     "signed_line_value": 18909762.118,
+    "merchandise_sales_value": 19747513.388,
+    "merchandise_quantity": 11222631.0,
+    "merchandise_sale_line_count": 1015526,
     "category_reconciliation": {
         "accounting_adjustment": {
             "row_count": 6,
             "standard_sales_value": 0.0,
-            "signed_line_value": -147614.08000000002
+            "signed_line_value": -147614.08000000002,
+            "merchandise_sales_value": 0.0,
+            "merchandise_quantity": 0.0
         },
         "cancellation_invoice": {
             "row_count": 19165,
             "standard_sales_value": 0.0,
-            "signed_line_value": -1465303.66
+            "signed_line_value": -1465303.66,
+            "merchandise_sales_value": 0.0,
+            "merchandise_quantity": 0.0
         },
         "negative_quantity_non_cancellation": {
             "row_count": 3393,
             "standard_sales_value": 0.0,
-            "signed_line_value": 0.0
+            "signed_line_value": 0.0,
+            "merchandise_sales_value": 0.0,
+            "merchandise_quantity": 0.0
         },
         "standard_sale": {
             "row_count": 1019653,
             "standard_sales_value": 20522679.858,
-            "signed_line_value": 20522679.858
+            "signed_line_value": 20522679.858,
+            "merchandise_sales_value": 19747513.388,
+            "merchandise_quantity": 11222631.0
         },
         "zero_price": {
             "row_count": 2631,
             "standard_sales_value": 0.0,
-            "signed_line_value": 0.0
+            "signed_line_value": 0.0,
+            "merchandise_sales_value": 0.0,
+            "merchandise_quantity": 0.0
+        }
+    },
+    "stock_code_type_reconciliation": {
+        "manual": {
+            "row_count": 1403,
+            "standard_sales_value": 339629.94,
+            "merchandise_sales_value": 0.0,
+            "merchandise_quantity": 0.0,
+            "merchandise_sale_line_count": 0
+        },
+        "merchandise": {
+            "row_count": 1039934,
+            "standard_sales_value": 19747513.388,
+            "merchandise_sales_value": 19747513.388,
+            "merchandise_quantity": 11222631.0,
+            "merchandise_sale_line_count": 1015526
+        },
+        "postage": {
+            "row_count": 3511,
+            "standard_sales_value": 435536.53,
+            "merchandise_sales_value": 0.0,
+            "merchandise_quantity": 0.0,
+            "merchandise_sale_line_count": 0
         }
     },
     "reconciled": true

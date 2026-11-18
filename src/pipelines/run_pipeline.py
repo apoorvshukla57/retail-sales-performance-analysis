@@ -290,20 +290,48 @@ def run_pipeline(
             "Standard sales count does not match the classification report."
         )
 
+    
     transformation_report["analytical_preparation"] = {
         "rows_before": len(flagged_df),
         "rows_after": len(analytical_df),
         "rows_removed": len(flagged_df) - len(analytical_df),
+
         "transaction_categories": classification_report["category_count"],
+
         "standard_sale_rows": int(
             analytical_df["is_standard_sale"].sum()
         ),
+
+        "merchandise_sale_rows": int(
+            analytical_df["is_merchandise_sale"].sum()
+        ),
+
         "financial_columns_created": [
             "line_value",
             "standard_sales_value",
+            "merchandise_sales_value",
         ],
+
+        "classification_columns_created": [
+            "transaction_category",
+            "is_standard_sale",
+            "is_merchandise_sale",
+            "stock_code_type",
+        ],
+
+        "merchandise_columns_created": [
+            "merchandise_quantity",
+            "merchandise_sales_value",
+        ],
+
+        "stock_code_type_summary": (
+            classification_report["stock_code_types"]
+        ),
+
         "transaction_category_column": "transaction_category",
+        "stock_code_type_column": "stock_code_type",
     }
+
 
     print(f"Rows classified: {len(analytical_df):,}")
     print(

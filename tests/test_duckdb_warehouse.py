@@ -163,6 +163,16 @@ def test_overall_distinct_orders_are_not_monthly_order_sum(
     cross_month_row["line_value"] = 5.0
     cross_month_row["standard_sales_value"] = 5.0
 
+    cross_month_row["merchandise_quantity"] = (
+        cross_month_row["Quantity"]
+        .where(cross_month_row["is_merchandise_sale"], 0)
+    )
+
+    cross_month_row["merchandise_sales_value"] = (
+        cross_month_row["line_value"]
+        .where(cross_month_row["is_merchandise_sale"], 0.0)
+    )
+
     extended_df = pd.concat(
         [realistic_analytical_df, cross_month_row],
         ignore_index=True,

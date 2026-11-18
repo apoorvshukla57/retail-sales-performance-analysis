@@ -73,10 +73,45 @@
         "rows_removed": 0,
         "transaction_categories": 8,
         "standard_sale_rows": 1019653,
+        "merchandise_sale_rows": 1015526,
         "financial_columns_created": [
             "line_value",
-            "standard_sales_value"
+            "standard_sales_value",
+            "merchandise_sales_value"
         ],
-        "transaction_category_column": "transaction_category"
+        "classification_columns_created": [
+            "transaction_category",
+            "is_standard_sale",
+            "is_merchandise_sale",
+            "stock_code_type"
+        ],
+        "merchandise_columns_created": [
+            "merchandise_quantity",
+            "merchandise_sales_value"
+        ],
+        "stock_code_type_summary": {
+            "merchandise": {
+                "row_count": 1039934,
+                "standard_sales_value": 19747513.388,
+                "merchandise_sales_value": 19747513.388
+            },
+            "manual": {
+                "row_count": 1403,
+                "standard_sales_value": 339629.94,
+                "merchandise_sales_value": 0.0
+            },
+            "postage": {
+                "row_count": 3511,
+                "standard_sales_value": 435536.53,
+                "merchandise_sales_value": 0.0
+            },
+            "unclassified": {
+                "row_count": 0,
+                "standard_sales_value": null,
+                "merchandise_sales_value": null
+            }
+        },
+        "transaction_category_column": "transaction_category",
+        "stock_code_type_column": "stock_code_type"
     }
 }
