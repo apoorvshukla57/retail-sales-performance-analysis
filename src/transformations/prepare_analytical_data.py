@@ -39,6 +39,7 @@ TRANSACTION_CATEGORIES = [
 # Special codes are retained in standard sales but excluded from
 # ordinary merchandise reporting.
 SPECIAL_STOCK_CODES = {
+    "B": "accounting_adjustment",
     "M": "manual",
     "DOT": "postage",
     "POST": "postage",
@@ -48,6 +49,7 @@ STOCK_CODE_TYPES = [
     "merchandise",
     "manual",
     "postage",
+    "accounting_adjustment",
     "unclassified",
 ]
 

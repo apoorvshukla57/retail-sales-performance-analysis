@@ -1,4 +1,4 @@
-﻿"""Tests for the DuckDB analytical warehouse."""
+"""Tests for the DuckDB analytical warehouse."""
 
 from __future__ import annotations
 
@@ -829,3 +829,132 @@ def test_country_view_excludes_missing_country(
 def test_validate_analytical_dataframe_rejects_non_dataframe():
     with pytest.raises(TypeError, match="pandas DataFrame"):
         validate_analytical_dataframe([1, 2, 3])  # type: ignore[arg-type]
+
+
+def test_accounting_adjustment_stock_code_validated_in_warehouse(
+    tmp_path, realistic_analytical_df
+):
+    """Warehouse validation must accept accounting_adjustment stock code type."""
+    db_path = tmp_path / "warehouse.duckdb"
+    report = build_duckdb_warehouse(realistic_analytical_df, db_path=db_path)
+
+    # Verify stock_code_type_summary includes accounting_adjustment
+    stock_type_summary = query_view(
+        "vw_stock_code_type_summary", db_path=db_path
+    )
+
+    # Find the accounting_adjustment row
+    acct_row = stock_type_summary.loc[
+        stock_type_summary["stock_code_type"] == "accounting_adjustment"
+    ]
+    assert len(acct_row) == 1
+    assert acct_row.iloc[0]["row_count"] == 1
+    # B record has standard_sales_value of 0 (negative price, not standard sale)
+    assert acct_row.iloc[0]["standard_sales_value"] == pytest.approx(0.0)
+    assert acct_row.iloc[0]["merchandise_sales_value"] == pytest.approx(0.0)
+    assert acct_row.iloc[0]["merchandise_quantity"] == pytest.approx(0.0)
+    assert acct_row.iloc[0]["merchandise_sale_line_count"] == 0
+
+    # Verify merchandise rows don't include B
+    merch_row = stock_type_summary.loc[
+        stock_type_summary["stock_code_type"] == "merchandise"
+    ]
+    assert len(merch_row) == 1
+    # 5 standard sales all have merchandise stock codes (10001, 10002)
+    assert merch_row.iloc[0]["merchandise_sale_line_count"] == 5
+
+
+def test_customer_sales_performance_views(tmp_path, realistic_analytical_df):
+    """Warehouse must register and populate customer sales performance views."""
+    db_path = tmp_path / "customer_warehouse.duckdb"
+    report = build_duckdb_warehouse(realistic_analytical_df, db_path=db_path)
+
+    assert "vw_customer_sales_performance" in report["views_created"]
+    assert "vw_monthly_customer_sales_performance" in report["views_created"]
+
+    cust_view = query_view("vw_customer_sales_performance", db_path=db_path)
+    # realistic_analytical_df has standard sales with customer IDs 12345 and 23456
+    assert set(cust_view["customer_id"].tolist()) == {12345, 23456}
+
+    # Verify 12345: INV001 (10 + 8) + INV003 (24) = 42.0 revenue, 2 orders, 6 units
+    c12345 = cust_view.loc[cust_view["customer_id"] == 12345].iloc[0]
+    assert c12345["standard_sales_revenue"] == pytest.approx(42.0)
+    assert c12345["standard_sales_order_count"] == 2
+    assert c12345["standard_sales_units"] == 6
+    assert c12345["average_order_value"] == pytest.approx(21.0)
+    assert c12345["units_per_order"] == pytest.approx(3.0)
+    assert c12345["average_selling_price"] == pytest.approx(7.0)
+
+    # Verify monthly customer view
+    monthly_cust_view = query_view("vw_monthly_customer_sales_performance", db_path=db_path)
+    assert len(monthly_cust_view) > 0
+    assert monthly_cust_view["customer_id"].isna().sum() == 0
+    assert monthly_cust_view["standard_sales_revenue"].sum() == pytest.approx(67.0)
+
+
+def test_customer_views_exclude_missing_customer_id(tmp_path, realistic_analytical_df):
+    """Customer views must exclude missing Customer ID records without dropping them from fact table."""
+    df = realistic_analytical_df.copy()
+    # Mark one standard sale row as missing customer ID
+    standard_idx = df.index[df["is_standard_sale"]].tolist()[0]
+    df.loc[standard_idx, "Customer ID"] = pd.NA
+
+    db_path = tmp_path / "missing_cust_warehouse.duckdb"
+    report = build_duckdb_warehouse(df, db_path=db_path)
+
+    # Fact table still has all rows
+    with duckdb.connect(str(db_path)) as conn:
+        total = conn.execute(f"SELECT COUNT(*) FROM {FACT_TABLE_NAME}").fetchone()[0]
+    assert total == len(df)
+
+    # Customer view has no null customer_id
+    cust_view = query_view("vw_customer_sales_performance", db_path=db_path)
+    assert cust_view["customer_id"].isna().sum() == 0
+    # Customer revenue in customer view is reduced by the 10.0 from that row
+    assert cust_view["standard_sales_revenue"].sum() == pytest.approx(57.0)
+
+
+def test_monthly_customer_reconciliation_detects_order_count_discrepancy(
+    tmp_path, realistic_analytical_df, monkeypatch
+):
+    """Reconciliation must fail if monthly customer distinct-order count is corrupted."""
+    import src.warehouse.duckdb_warehouse as warehouse_mod
+
+    original_compute = warehouse_mod._compute_python_reconciliation
+
+    def bad_compute(df):
+        metrics = original_compute(df)
+        if metrics.get("monthly_customer"):
+            # Corrupt the first month's distinct order count
+            metrics["monthly_customer"][0]["customer_orders"] += 999
+        return metrics
+
+    monkeypatch.setattr(warehouse_mod, "_compute_python_reconciliation", bad_compute)
+
+    db_path = tmp_path / "order_discrepancy.duckdb"
+    with pytest.raises(ValueError, match="reconciliation failed: monthly_customer.*customer_orders mismatch"):
+        build_duckdb_warehouse(realistic_analytical_df, db_path=db_path)
+
+
+def test_monthly_customer_reconciliation_detects_month_set_mismatch(
+    tmp_path, realistic_analytical_df, monkeypatch
+):
+    """Reconciliation must fail if monthly customer month coverage does not match."""
+    import src.warehouse.duckdb_warehouse as warehouse_mod
+
+    original_compute = warehouse_mod._compute_python_reconciliation
+
+    def bad_compute(df):
+        metrics = original_compute(df)
+        if metrics.get("monthly_customer"):
+            # Add an extra phantom month
+            extra = dict(metrics["monthly_customer"][0])
+            extra["sales_month"] = pd.Timestamp("2099-01-01")
+            metrics["monthly_customer"].append(extra)
+        return metrics
+
+    monkeypatch.setattr(warehouse_mod, "_compute_python_reconciliation", bad_compute)
+
+    db_path = tmp_path / "month_discrepancy.duckdb"
+    with pytest.raises(ValueError, match="reconciliation failed: monthly customer view month sets differ"):
+        build_duckdb_warehouse(realistic_analytical_df, db_path=db_path)

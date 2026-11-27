@@ -1,0 +1,277 @@
+{
+  "audit_status": "completed",
+  "execution_timestamp": "2026-11-21T08:12:05.753424+00:00",
+  "period_definitions": {
+    "comparison_previous": {
+      "start": "2010-01-01",
+      "end": "2010-12-01",
+      "note": "inclusive start, exclusive end"
+    },
+    "comparison_current": {
+      "start": "2011-01-01",
+      "end": "2011-12-01",
+      "note": "inclusive start, exclusive end"
+    }
+  },
+  "customer_population": {
+    "source_row_counts": {
+      "total_rows": 1044848,
+      "eligible_standard_sale_rows": 1019653,
+      "identified_customer_rows": 791045,
+      "missing_customer_rows": 228608,
+      "distinct_identified_customers": 5878,
+      "distinct_identified_invoices": 36969
+    },
+    "identified_customer_metrics": {
+      "revenue": 17431551.178000003,
+      "units": 10547799.0
+    },
+    "python_summary": {
+      "customer_count": 5878,
+      "total_revenue": 17431551.178,
+      "total_units": 10547799.0
+    },
+    "duckdb_view": {
+      "customer_count": 5878,
+      "total_revenue": 17431551.178,
+      "total_units": 10547799.0
+    },
+    "customer_level_reconciliation": {
+      "common_customers": 5878,
+      "missing_in_python": 0,
+      "missing_in_duckdb": 0,
+      "numeric_mismatches": [],
+      "total_mismatches": 0
+    }
+  },
+  "monthly_audit": {
+    "python_months": 25,
+    "duckdb_months": 25,
+    "mismatches": [],
+    "total_mismatches": 0
+  },
+  "ranking_concentration": {
+    "top_10_match": true,
+    "top_20_match": true,
+    "python_top10_codes": [
+      "18102",
+      "14646",
+      "14156",
+      "14911",
+      "17450",
+      "13694",
+      "17511",
+      "16446",
+      "16684",
+      "12415"
+    ],
+    "duckdb_top10_codes": [
+      "18102",
+      "14646",
+      "14156",
+      "14911",
+      "17450",
+      "13694",
+      "17511",
+      "16446",
+      "16684",
+      "12415"
+    ],
+    "concentration": {
+      "total_identified_customers": 5878,
+      "total_identified_revenue": 17431551.178,
+      "top_n_concentration": {
+        "top_5": {
+          "customer_count": 5,
+          "revenue": 1959719.03,
+          "revenue_share": 11.242367417498226
+        },
+        "top_10": {
+          "customer_count": 10,
+          "revenue": 2787566.23,
+          "revenue_share": 15.991498413050753
+        },
+        "top_20": {
+          "customer_count": 20,
+          "revenue": 3803000.9600000004,
+          "revenue_share": 21.81676731557711
+        },
+        "top_50": {
+          "customer_count": 50,
+          "revenue": 5274217.053,
+          "revenue_share": 30.25672815427052
+        },
+        "top_100": {
+          "customer_count": 100,
+          "revenue": 6531646.753000001,
+          "revenue_share": 37.47025543683948
+        }
+      },
+      "top_percentile_concentration": {
+        "top_1_pct_share": 31.885281959386162,
+        "top_5_pct_share": 51.9193845205369,
+        "top_10_pct_share": 63.84502557090792,
+        "top_20_pct_share": 77.18384786077127
+      }
+    },
+    "concentration_mismatches": [],
+    "total_mismatches": 0
+  },
+  "repeat_customer_audit": {
+    "python": {
+      "total_customers": 5878,
+      "one_time_customers": 1623,
+      "repeat_customers": 4255,
+      "repeat_customer_rate": 72.38856753997959,
+      "total_revenue": 17431551.178000003,
+      "one_time_customer_revenue": 562795.352,
+      "repeat_customer_revenue": 16868755.826,
+      "repeat_revenue_share": 96.77139833252308,
+      "order_frequency_distribution": {
+        "1": 1623,
+        "2": 944,
+        "3": 664,
+        "4": 486,
+        "5": 360,
+        "6": 280,
+        "7": 222,
+        "8": 172,
+        "9": 153,
+        "10": 98,
+        "11": 131,
+        "12": 96,
+        "13": 79,
+        "14": 49,
+        "15": 51,
+        "16": 43,
+        "17": 41,
+        "18": 32,
+        "19": 26,
+        "20": 31,
+        "21": 23,
+        "22": 16,
+        "23": 21,
+        "24": 15,
+        "25": 15,
+        "26": 16,
+        "27": 8,
+        "28": 19,
+        "29": 13,
+        "30": 11,
+        "31": 5,
+        "32": 6,
+        "33": 9,
+        "34": 5,
+        "35": 11,
+        "36": 6,
+        "37": 4,
+        "38": 9,
+        "39": 4,
+        "40": 2,
+        "41": 3,
+        "42": 3,
+        "43": 5,
+        "44": 4,
+        "45": 2,
+        "46": 4,
+        "47": 3,
+        "48": 1,
+        "51": 1,
+        "52": 3,
+        "53": 2,
+        "54": 3,
+        "55": 2,
+        "56": 4,
+        "57": 2,
+        "58": 2,
+        "60": 1,
+        "61": 2,
+        "66": 1,
+        "67": 1,
+        "69": 1,
+        "70": 1,
+        "72": 1,
+        "73": 1,
+        "74": 1,
+        "78": 1,
+        "79": 1,
+        "82": 1,
+        "84": 1,
+        "93": 1,
+        "100": 1,
+        "106": 1,
+        "107": 1,
+        "109": 1,
+        "110": 1,
+        "116": 1,
+        "118": 1,
+        "122": 1,
+        "127": 1,
+        "143": 1,
+        "145": 1,
+        "151": 1,
+        "155": 1,
+        "156": 1,
+        "192": 1,
+        "203": 1,
+        "208": 1,
+        "211": 1,
+        "336": 1,
+        "398": 1
+      }
+    },
+    "duckdb": {
+      "total_customers": 5878,
+      "one_time_customers": 1623,
+      "repeat_customers": 4255,
+      "repeat_customer_rate": 72.38856753997959,
+      "total_revenue": 17431551.178000003,
+      "one_time_customer_revenue": 562795.3520000055,
+      "repeat_customer_revenue": 16868755.825999998
+    },
+    "mismatches": [],
+    "total_mismatches": 0
+  },
+  "cohort_audit": {
+    "python_cohort_count": 25,
+    "python_total_rows": 325,
+    "duckdb_total_rows": 325,
+    "period_zero_retention_100pct": true,
+    "no_periods_beyond_final_month": true,
+    "cohort_cell_mismatches": [],
+    "total_mismatches": 0
+  },
+  "comparison_audit": {
+    "python_transition_counts": {
+      "new": 1572,
+      "continuing": 2601,
+      "inactive": 1551
+    },
+    "duckdb_transition_counts": {
+      "new": 1572,
+      "continuing": 2601,
+      "inactive": 1551
+    },
+    "mismatches": [],
+    "total_mismatches": 0
+  },
+  "recency_audit": {
+    "latest_standard_sale_date": "2011-12-09 12:50:00",
+    "duckdb_latest_standard_sale_date": "2011-12-09 12:50:00",
+    "reference_date_match": true,
+    "includes_missing_customer_ids": true,
+    "recency_mismatches": [],
+    "total_mismatches": 0
+  },
+  "overall_reconciliation_status": true,
+  "failed_checks": [],
+  "validation_checks": {
+    "customer_population": true,
+    "monthly_audit": true,
+    "ranking_concentration": true,
+    "repeat_customer_audit": true,
+    "cohort_audit": true,
+    "comparison_audit": true,
+    "recency_audit": true
+  }
+}

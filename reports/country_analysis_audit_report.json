@@ -1,0 +1,27 @@
+{
+  "audit_status": "completed",
+  "dataset_rows": 1044848,
+  "warehouse_view_rows": 43,
+  "country_population": {
+    "python_count": 43,
+    "duckdb_count": 43,
+    "missing_in_python": [],
+    "missing_in_duckdb": [],
+    "unknown_present_python": false,
+    "unknown_present_duckdb": false
+  },
+  "metric_reconciliation": {
+    "mismatches": [],
+    "total_mismatches": 0
+  },
+  "validation_checks": {
+    "country_population": true,
+    "country_metrics": true,
+    "aggregate_reconciliation": "True",
+    "concentration": true,
+    "diagnostics": true,
+    "decomposition": true
+  },
+  "failed_checks": [],
+  "overall_validation_status": true
+}

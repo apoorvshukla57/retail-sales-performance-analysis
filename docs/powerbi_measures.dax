@@ -1,0 +1,28 @@
+-- Power BI DAX Measures (reference)
+-- Core revenue
+Standard Sales Revenue = SUM(FactRetailTransactions[standard_sales_value])
+Merchandise Revenue = SUM(FactRetailTransactions[merchandise_sales_value])
+Cancellation Value = CALCULATE(SUM(FactRetailTransactions[line_value]), FactRetailTransactions[is_cancellation_invoice] = TRUE)
+
+-- Orders and volume
+Standard Orders = DISTINCTCOUNT(FactRetailTransactions[Invoice])
+Units Sold = SUM(FactRetailTransactions[Quantity])
+Average Order Value = DIVIDE([Standard Sales Revenue], [Standard Orders])
+Average Selling Price = DIVIDE([Standard Sales Revenue], [Units Sold])
+Units per Order = DIVIDE([Units Sold], [Standard Orders])
+
+-- Customer
+Identified Customer Revenue = CALCULATE([Standard Sales Revenue], NOT(ISBLANK(FactRetailTransactions[Customer ID])))
+Identified Customers = DISTINCTCOUNT(FactRetailTransactions[Customer ID])
+Customer Revenue Share = DIVIDE([Identified Customer Revenue], [Standard Sales Revenue])
+
+-- Country
+Country Revenue = [Standard Sales Revenue]
+Country Revenue Share = DIVIDE([Country Revenue], CALCULATE([Standard Sales Revenue], ALL(DimCountry)))
+Country Rank = RANKX(ALL(DimCountry[Country]), [Country Revenue], , DESC, DENSE)
+
+-- Comparison periods (fixed)
+Previous Period Revenue = CALCULATE([Standard Sales Revenue], DimDate[Date] >= DATE(2010,1,1) && DimDate[Date] < DATE(2010,12,1))
+Current Period Revenue = CALCULATE([Standard Sales Revenue], DimDate[Date] >= DATE(2011,1,1) && DimDate[Date] < DATE(2011,12,1))
+Revenue Change = [Current Period Revenue] - [Previous Period Revenue]
+Revenue Change % = DIVIDE([Revenue Change], [Previous Period Revenue])

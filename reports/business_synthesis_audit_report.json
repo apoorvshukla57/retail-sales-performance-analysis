@@ -1,0 +1,63 @@
+{
+  "audit_name": "Business Synthesis Audit",
+  "audit_status": "passed",
+  "total_checks": 13,
+  "passed_checks": 13,
+  "failed_checks": 0,
+  "checks": [
+    {
+      "name": "json_exists",
+      "passed": true
+    },
+    {
+      "name": "md_exists",
+      "passed": true
+    },
+    {
+      "name": "json_parses",
+      "passed": true
+    },
+    {
+      "name": "section_comparison_periods",
+      "passed": true
+    },
+    {
+      "name": "section_executive_kpi_summary",
+      "passed": true
+    },
+    {
+      "name": "section_authoritative_revenue_decomposition",
+      "passed": true
+    },
+    {
+      "name": "section_product_and_assortment_insights",
+      "passed": true
+    },
+    {
+      "name": "section_customer_performance_and_lifecycle",
+      "passed": true
+    },
+    {
+      "name": "section_geographic_performance_and_concentration",
+      "passed": true
+    },
+    {
+      "name": "section_cancellation_and_transaction_diagnostics",
+      "passed": true
+    },
+    {
+      "name": "section_evidence_backed_findings",
+      "passed": true
+    },
+    {
+      "name": "section_recommendations",
+      "passed": true
+    },
+    {
+      "name": "section_data_limitations_and_interpretation_guardrails",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "limitations": []
+}

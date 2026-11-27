@@ -30,3 +30,14 @@ data/marts/*
 # OS
 .DS_Store
 Thumbs.db
+
+# Development caches and generated package metadata
+.pytest_cache/
+.ruff_cache/
+src/retail_sales_performance_analysis.egg-info/
+
+# Internal review artifacts (retain locally, do not publish)
+customer_analysis_review/
+customer_analysis_review.zip
+customer_analysis_implementation_review/
+customer_analysis_implementation_review.zip

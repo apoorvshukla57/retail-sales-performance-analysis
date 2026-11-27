@@ -1,0 +1,1075 @@
+{
+  "comparison_periods": {
+    "previous": {
+      "start": "2010-01-01",
+      "end": "2010-12-01"
+    },
+    "current": {
+      "start": "2011-01-01",
+      "end": "2011-12-01"
+    }
+  },
+  "executive_kpi_summary": {
+    "previous_total_revenue": 9041353.614,
+    "current_total_revenue": 9193083.664,
+    "revenue_change": 151730.05000000075,
+    "revenue_change_pct": 1.678178472801415,
+    "previous_distinct_orders": 18435,
+    "current_distinct_orders": 17581,
+    "order_change": -854,
+    "order_change_pct": -4.6324925413615405,
+    "previous_units_per_order": 283.37336588011937,
+    "current_units_per_order": 279.55679426653774,
+    "units_per_order_change": -3.8165716135816297,
+    "units_per_order_change_pct": -1.3468349792606211,
+    "previous_average_selling_price": 1.7307378221389482,
+    "current_average_selling_price": 1.8704563896471293,
+    "asp_change": 0.13971856750818112,
+    "asp_change_pct": 8.072774843246256,
+    "topline_summary_narrative": "Total standard-sales revenue grew modestly between the two observation periods, increasing by £151,730.05 (+1.68%). However, this topline expansion was entirely supported by an increase in Average Selling Price (+8.07%, from £1.73 to £1.87), which reflects both nominal price adjustments and product-mix shifts. In contrast, underlying sales volume contracted across both distinct transaction orders (-4.63%) and average basket units per order (-1.35%)."
+  },
+  "authoritative_revenue_decomposition": {
+    "method": "3-factor Shapley decomposition (exact)",
+    "comparison_period": "2010-01-01 to 2010-12-01 vs 2011-01-01 to 2011-12-01",
+    "total_revenue_change": 151730.05000000075,
+    "order_volume_contribution": -432773.69880130724,
+    "units_per_order_contribution": -123714.96796114587,
+    "asp_contribution": 708218.716762452,
+    "reconciliation_difference": 1.862645149230957e-09,
+    "reconciliation_verified": true,
+    "factors": {
+      "order_volume": {
+        "contribution": -432773.69880130724,
+        "direction": "negative",
+        "description": "Net decline in distinct order volume placed by buyers between the comparison windows."
+      },
+      "units_per_order": {
+        "contribution": -123714.96796114587,
+        "direction": "negative",
+        "description": "Contraction in average basket depth (units per order) across transactions."
+      },
+      "average_selling_price": {
+        "contribution": 708218.716762452,
+        "direction": "positive",
+        "description": "Expansion in realized average selling price per unit. Note: ASP reflects both underlying unit price adjustments and product-mix shifts toward higher-priced merchandise, not pure price inflation."
+      }
+    },
+    "interpretation": "The 3-factor Shapley decomposition is the sole authoritative mathematical explanation of total standard revenue change. A substantial positive contribution from Average Selling Price (+£708,218.72) completely offset negative drags from fewer orders (-£432,773.70) and smaller baskets (-£123,714.97).",
+    "non_additive_guardrail": "Product assortment, customer migration, and country attributions are complementary orthogonal perspectives and MUST NOT be added to this authoritative revenue decomposition."
+  },
+  "revenue_decomposition": {
+    "method": "3-factor Shapley decomposition (exact)",
+    "comparison_period": "2010-01-01 to 2010-12-01 vs 2011-01-01 to 2011-12-01",
+    "total_revenue_change": 151730.05000000075,
+    "order_volume_contribution": -432773.69880130724,
+    "units_per_order_contribution": -123714.96796114587,
+    "asp_contribution": 708218.716762452,
+    "reconciliation_difference": 1.862645149230957e-09,
+    "reconciliation_verified": true,
+    "factors": {
+      "order_volume": {
+        "contribution": -432773.69880130724,
+        "direction": "negative",
+        "description": "Net decline in distinct order volume placed by buyers between the comparison windows."
+      },
+      "units_per_order": {
+        "contribution": -123714.96796114587,
+        "direction": "negative",
+        "description": "Contraction in average basket depth (units per order) across transactions."
+      },
+      "average_selling_price": {
+        "contribution": 708218.716762452,
+        "direction": "positive",
+        "description": "Expansion in realized average selling price per unit. Note: ASP reflects both underlying unit price adjustments and product-mix shifts toward higher-priced merchandise, not pure price inflation."
+      }
+    },
+    "interpretation": "The 3-factor Shapley decomposition is the sole authoritative mathematical explanation of total standard revenue change. A substantial positive contribution from Average Selling Price (+£708,218.72) completely offset negative drags from fewer orders (-£432,773.70) and smaller baskets (-£123,714.97).",
+    "non_additive_guardrail": "Product assortment, customer migration, and country attributions are complementary orthogonal perspectives and MUST NOT be added to this authoritative revenue decomposition."
+  },
+  "product_and_assortment_insights": {
+    "merchandise_revenue_change": 232872.18999999997,
+    "quantity_contribution": -1311974.0956410158,
+    "asp_contribution": 177826.61564101581,
+    "assortment_contribution": 1367019.67,
+    "decomposition_reconciliation_verified": true,
+    "lifecycle_counts": {
+      "continuing": 3145,
+      "new": 676,
+      "discontinued": 942
+    },
+    "top_positive_contributors": [
+      {
+        "stock_code": "23166",
+        "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+        "revenue_change": 81448.21,
+        "product_status": "new"
+      },
+      {
+        "stock_code": "23084",
+        "description": "RABBIT NIGHT LIGHT",
+        "revenue_change": 57321.97,
+        "product_status": "new"
+      },
+      {
+        "stock_code": "47566",
+        "description": "PARTY BUNTING",
+        "revenue_change": 49079.159999999996,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "23298",
+        "description": "SPOTTY BUNTING",
+        "revenue_change": 42417.97,
+        "product_status": "new"
+      },
+      {
+        "stock_code": "22502",
+        "description": "PICNIC BASKET WICKER SMALL",
+        "revenue_change": 40795.979999999996,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "23203",
+        "description": "JUMBO BAG VINTAGE DOILY",
+        "revenue_change": 40716.200000000004,
+        "product_status": "new"
+      },
+      {
+        "stock_code": "23284",
+        "description": "DOORMAT KEEP CALM AND COME IN",
+        "revenue_change": 36591.92,
+        "product_status": "new"
+      },
+      {
+        "stock_code": "22720",
+        "description": "SET OF 3 CAKE TINS PANTRY DESIGN",
+        "revenue_change": 35662.57,
+        "product_status": "new"
+      },
+      {
+        "stock_code": "22960",
+        "description": "JAM MAKING SET WITH JARS",
+        "revenue_change": 31834.34,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "23199",
+        "description": "JUMBO BAG APPLES",
+        "revenue_change": 29903.15,
+        "product_status": "new"
+      }
+    ],
+    "top_negative_contributors": [
+      {
+        "stock_code": "85123A",
+        "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "revenue_change": -44332.48000000001,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "84347",
+        "description": "ROTATING SILVER ANGELS T-LIGHT HLDR",
+        "revenue_change": -23519.65,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "21843",
+        "description": "RED RETROSPOT CAKE STAND",
+        "revenue_change": -20877.549999999996,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "37503",
+        "description": "TEA TIME CAKE STAND IN GIFT BOX",
+        "revenue_change": -20824.13,
+        "product_status": "discontinued"
+      },
+      {
+        "stock_code": "48138",
+        "description": "DOORMAT UNION FLAG",
+        "revenue_change": -18217.33,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "84467",
+        "description": "ENGLISH ROSE DESIGN QUILTED THROW",
+        "revenue_change": -17397.76,
+        "product_status": "discontinued"
+      },
+      {
+        "stock_code": "21527",
+        "description": "RED RETROSPOT TRADITIONAL TEAPOT",
+        "revenue_change": -16093.04,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "22423",
+        "description": "REGENCY CAKESTAND 3 TIER",
+        "revenue_change": -15991.619999999995,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "21232",
+        "description": "STRAWBERRY CERAMIC TRINKET BOX",
+        "revenue_change": -15508.900000000001,
+        "product_status": "continuing"
+      },
+      {
+        "stock_code": "20914",
+        "description": "SET/5 RED RETROSPOT LID GLASS BOWLS",
+        "revenue_change": -15439.73,
+        "product_status": "continuing"
+      }
+    ],
+    "interpretation": "Merchandise revenue expanded by +£232,872.19, driven by strong positive assortment contribution (+£1,367,019.67) from newly introduced SKUs outpacing discontinued lines. This assortment cushion compensated for severe volume drops in continuing products (-£1,311,974.10). Four of the top five revenue-growth products were newly introduced items, while several top negative contributors were mature lines.",
+    "guardrails": "Product decomposition separates quantity, ASP, and assortment effects for merchandise transactions only. It does not infer product-level profitability, unit gross margins, or inventory holding costs, which are unavailable in the source dataset."
+  },
+  "customer_performance_and_lifecycle": {
+    "identified_customer_revenue_previous": 7833471.113999999,
+    "identified_customer_revenue_current": 7820501.224,
+    "identified_customer_revenue_change": -12969.889999998733,
+    "identified_customer_revenue_change_pct": -0.1655701516128516,
+    "new_customer_revenue": 1490929.611,
+    "continuing_customer_previous_revenue": 6635401.451,
+    "continuing_customer_current_revenue": 6329571.613,
+    "continuing_customer_revenue_change": -305829.83800000045,
+    "inactive_customer_previous_revenue": 1198069.6630000002,
+    "transition_reconciliation_verified": true,
+    "population_transitions": {
+      "new_customers": 1572,
+      "continuing_customers": 2601,
+      "inactive_customers": 1551
+    },
+    "unidentified_customer_analysis": {
+      "previous_unidentified_revenue": 1207882.5,
+      "current_unidentified_revenue": 1372582.4400000013,
+      "unidentified_revenue_change": 164699.94000000134,
+      "unidentified_revenue_change_pct": 13.635427287008575,
+      "previous_share_of_total_pct": 13.359531675983401,
+      "current_share_of_total_pct": 14.930598808482696
+    },
+    "interpretation": "Revenue from identified customer accounts declined slightly by -£12,969.89 (-0.17%), as acquisition of new customers (+£1,490,929.61 across 1,572 accounts) was insufficient to overcome the loss of prior-period revenue from 1,551 inactive customers (-£1,198,069.66) and spend contraction among continuing customers (-£305,829.84). Crucially, revenue associated with unidentified customers (missing Customer ID) grew by +£164,699.94 (+13.64%), increasing its share of total standard revenue from 13.36% to 14.93% and accounting for the net overall sales expansion.",
+    "guardrails": "Transactions with missing Customer IDs are described strictly as revenue associated with unidentified customers; they must not be automatically assumed to be guest checkout. Inactive customers are defined solely as customers active in the 2010 observation window who placed no standard orders in the 2011 comparison window; they are described as inactive within the observed comparison windows, not permanently churned. No customer-specific purchase frequency shifts should be claimed without supporting transaction-level frequency metrics."
+  },
+  "geographic_performance_and_concentration": {
+    "top_revenue_countries": [
+      {
+        "country": "United Kingdom",
+        "standard_revenue": 17454834.277,
+        "revenue_share_pct": 85.05143771560557,
+        "rank": 1
+      },
+      {
+        "country": "EIRE",
+        "standard_revenue": 659149.0,
+        "revenue_share_pct": 3.211807641890664,
+        "rank": 2
+      },
+      {
+        "country": "Netherlands",
+        "standard_revenue": 554039.74,
+        "revenue_share_pct": 2.6996461662584887,
+        "rank": 3
+      },
+      {
+        "country": "Germany",
+        "standard_revenue": 425578.381,
+        "revenue_share_pct": 2.073697898835099,
+        "rank": 4
+      },
+      {
+        "country": "France",
+        "standard_revenue": 350654.18,
+        "revenue_share_pct": 1.7086178921380515,
+        "rank": 5
+      }
+    ],
+    "country_revenue_change": 151730.04999999888,
+    "largest_revenue_increases": [
+      {
+        "country": "Australia",
+        "revenue_change": 106929.90999999999
+      },
+      {
+        "country": "France",
+        "revenue_change": 58422.5
+      },
+      {
+        "country": "Japan",
+        "revenue_change": 24103.76
+      },
+      {
+        "country": "Spain",
+        "revenue_change": 20560.65
+      },
+      {
+        "country": "Germany",
+        "revenue_change": 19027.438999999984
+      }
+    ],
+    "largest_revenue_decreases": [
+      {
+        "country": "EIRE",
+        "revenue_change": -89515.48999999999
+      },
+      {
+        "country": "Denmark",
+        "revenue_change": -30682.750000000004
+      },
+      {
+        "country": "Sweden",
+        "revenue_change": -18934.060000000005
+      },
+      {
+        "country": "United Kingdom",
+        "revenue_change": -17088.07899999991
+      },
+      {
+        "country": "Greece",
+        "revenue_change": -9645.189999999999
+      }
+    ],
+    "lifecycle_counts": {
+      "new_countries": 3,
+      "continuing_countries": 34,
+      "inactive_countries": 6
+    },
+    "country_decomposition": {
+      "new_country_revenue": 2272.91,
+      "continuing_country_change": 158807.75,
+      "inactive_country_revenue_lost": 9350.609999999999,
+      "actual_revenue_change": 151730.04999999888,
+      "verified": true
+    },
+    "overall_concentration_summary": "Standard sales revenue is heavily concentrated in the domestic United Kingdom market, which represents over 90% of total revenue. Secondary international markets include EIRE, Netherlands, Germany, and France.",
+    "interpretation": "Geographic performance reflects domestic market stability alongside diverging international trends. The largest absolute sales expansions occurred in Australia (+£106.9k) and France (+£58.4k), while EIRE experienced the sharpest revenue contraction (-£89.5k).",
+    "guardrails": "Geographic attribution is descriptive and non-causal. It records where transactions were invoiced or delivered, not commercial market expansion or marketing effectiveness. Country lifecycle designations (new/inactive) reflect observed activity within the comparison windows and do not imply formal market entry or exit."
+  },
+  "cancellation_and_transaction_diagnostics": {
+    "top_cancellation_countries": [
+      {
+        "country": "United Kingdom",
+        "cancellation_lines": 16349,
+        "cancellation_invoices": 7315,
+        "total_transaction_lines": 959983
+      },
+      {
+        "country": "Germany",
+        "cancellation_lines": 899,
+        "cancellation_invoices": 306,
+        "total_transaction_lines": 17363
+      },
+      {
+        "country": "EIRE",
+        "cancellation_lines": 510,
+        "cancellation_invoices": 180,
+        "total_transaction_lines": 17689
+      },
+      {
+        "country": "France",
+        "cancellation_lines": 386,
+        "cancellation_invoices": 124,
+        "total_transaction_lines": 14059
+      },
+      {
+        "country": "USA",
+        "cancellation_lines": 126,
+        "cancellation_invoices": 5,
+        "total_transaction_lines": 535
+      }
+    ],
+    "interpretation": "Cancellation transactions are heavily concentrated in the United Kingdom, Germany, and EIRE. In international corridors like Germany and EIRE, cancellation invoice counts are notable relative to their lower total invoice volume.",
+    "guardrails": "Cancellations are isolated as operational transaction diagnostics and are strictly excluded from standard-sales revenue decomposition. Cancellation line and invoice counts do not infer physical product returns, product defects, or fulfillment failures without corroborating logistics or inspection logs. Counts must not be described as cancellation rates without an explicit and verified transaction volume denominator."
+  },
+  "evidence_backed_findings": [
+    {
+      "title": "Total standard-sales revenue change",
+      "previous_revenue": 9041353.614,
+      "current_revenue": 9193083.664,
+      "absolute_change": 151730.05000000075,
+      "percentage_change": 1.678178472801415,
+      "interpretation": "Total standard-sales revenue changed between the two observation windows.",
+      "caveat": "December 2011 is excluded; comparison uses Jan-Nov periods only."
+    },
+    {
+      "title": "Revenue decomposition drivers",
+      "order_volume_contribution": -432773.69880130724,
+      "units_per_order_contribution": -123714.96796114587,
+      "asp_contribution": 708218.716762452,
+      "total_change": 151730.05000000075,
+      "reconciliation_verified": true,
+      "interpretation": "Revenue change decomposed into order volume, units per order, and ASP effects.",
+      "caveat": "ASP reflects price and product-mix effects, not pure price changes."
+    },
+    {
+      "title": "Merchandise revenue change",
+      "previous_merchandise_revenue": 8652405.534,
+      "current_merchandise_revenue": 8885277.724,
+      "absolute_change": 232872.18999999997,
+      "percentage_change": 2.691415573217398,
+      "quantity_contribution": -1311974.0956410158,
+      "asp_contribution": 177826.61564101581,
+      "assortment_contribution": 1367019.67,
+      "decomposition_reconciliation_verified": true,
+      "interpretation": "Merchandise revenue changed between the two observation windows.",
+      "caveat": "Product decomposition separates quantity, ASP, and assortment effects. It does not establish underlying behavioral or commercial causes."
+    },
+    {
+      "title": "Largest positive product contributors",
+      "contributors": [
+        {
+          "stock_code": "23166",
+          "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+          "revenue_change": 81448.21,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "23084",
+          "description": "RABBIT NIGHT LIGHT",
+          "revenue_change": 57321.97,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "47566",
+          "description": "PARTY BUNTING",
+          "revenue_change": 49079.159999999996,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "23298",
+          "description": "SPOTTY BUNTING",
+          "revenue_change": 42417.97,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "22502",
+          "description": "PICNIC BASKET WICKER SMALL",
+          "revenue_change": 40795.979999999996,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "23203",
+          "description": "JUMBO BAG VINTAGE DOILY",
+          "revenue_change": 40716.200000000004,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "23284",
+          "description": "DOORMAT KEEP CALM AND COME IN",
+          "revenue_change": 36591.92,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "22720",
+          "description": "SET OF 3 CAKE TINS PANTRY DESIGN",
+          "revenue_change": 35662.57,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "22960",
+          "description": "JAM MAKING SET WITH JARS",
+          "revenue_change": 31834.34,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "23199",
+          "description": "JUMBO BAG APPLES",
+          "revenue_change": 29903.15,
+          "product_status": "new"
+        }
+      ],
+      "interpretation": "Top products by positive revenue change.",
+      "caveat": "Contributors are ranked by revenue change; ties broken by StockCode ascending."
+    },
+    {
+      "title": "Largest negative product contributors",
+      "contributors": [
+        {
+          "stock_code": "85123A",
+          "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "revenue_change": -44332.48000000001,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "84347",
+          "description": "ROTATING SILVER ANGELS T-LIGHT HLDR",
+          "revenue_change": -23519.65,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "21843",
+          "description": "RED RETROSPOT CAKE STAND",
+          "revenue_change": -20877.549999999996,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "37503",
+          "description": "TEA TIME CAKE STAND IN GIFT BOX",
+          "revenue_change": -20824.13,
+          "product_status": "discontinued"
+        },
+        {
+          "stock_code": "48138",
+          "description": "DOORMAT UNION FLAG",
+          "revenue_change": -18217.33,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "84467",
+          "description": "ENGLISH ROSE DESIGN QUILTED THROW",
+          "revenue_change": -17397.76,
+          "product_status": "discontinued"
+        },
+        {
+          "stock_code": "21527",
+          "description": "RED RETROSPOT TRADITIONAL TEAPOT",
+          "revenue_change": -16093.04,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "22423",
+          "description": "REGENCY CAKESTAND 3 TIER",
+          "revenue_change": -15991.619999999995,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "21232",
+          "description": "STRAWBERRY CERAMIC TRINKET BOX",
+          "revenue_change": -15508.900000000001,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "20914",
+          "description": "SET/5 RED RETROSPOT LID GLASS BOWLS",
+          "revenue_change": -15439.73,
+          "product_status": "continuing"
+        }
+      ],
+      "interpretation": "Top products by negative revenue change.",
+      "caveat": "Contributors are ranked by revenue change; ties broken by StockCode ascending."
+    },
+    {
+      "title": "Customer revenue movement",
+      "previous_identified_customer_revenue": 7833471.113999999,
+      "current_identified_customer_revenue": 7820501.224,
+      "absolute_change": -12969.889999998733,
+      "percentage_change": -0.1655701516128516,
+      "new_customer_revenue": 1490929.611,
+      "continuing_previous_revenue": 6635401.451,
+      "continuing_current_revenue": 6329571.613,
+      "continuing_revenue_change": -305829.83800000045,
+      "inactive_previous_revenue": 1198069.6630000002,
+      "transition_reconciliation_verified": true,
+      "interpretation": "Identified-customer revenue changed between the two observation windows.",
+      "caveat": "New means present in current window but not previous. Inactive means present in previous but not current. Neither proves actual acquisition or permanent churn."
+    },
+    {
+      "title": "Missing Customer ID revenue movement",
+      "previous_missing_customer_revenue": 1207882.5,
+      "current_missing_customer_revenue": 1372582.4400000013,
+      "absolute_change": 164699.94000000134,
+      "percentage_change": 13.635427287008575,
+      "share_of_total_previous_pct": 13.359531675983401,
+      "share_of_total_current_pct": 14.930598808482696,
+      "interpretation": "Revenue from transactions with missing Customer IDs changed between periods.",
+      "caveat": "Missing Customer ID records remain in overall standard-sales revenue but cannot be attributed to identified customers."
+    },
+    {
+      "title": "Customer population transitions",
+      "new_customers": 1572,
+      "continuing_customers": 2601,
+      "inactive_customers": 1551,
+      "interpretation": "Customer presence changed between observation windows.",
+      "caveat": "Inactive customers are not necessarily permanently churned; new customers may not be newly acquired."
+    },
+    {
+      "title": "Geographic revenue distribution",
+      "top_countries": [
+        {
+          "country": "United Kingdom",
+          "standard_revenue": 17454834.277
+        },
+        {
+          "country": "EIRE",
+          "standard_revenue": 659149.0
+        },
+        {
+          "country": "Netherlands",
+          "standard_revenue": 554039.74
+        },
+        {
+          "country": "Germany",
+          "standard_revenue": 425578.381
+        },
+        {
+          "country": "France",
+          "standard_revenue": 350654.18
+        }
+      ],
+      "interpretation": "Standard-sales revenue is concentrated in a small number of countries.",
+      "caveat": "Country attribution describes where revenue occurred; it is not a causal explanation of revenue change."
+    },
+    {
+      "title": "Largest country revenue changes",
+      "largest_increases": [
+        {
+          "country": "Australia",
+          "revenue_change": 106929.90999999999
+        },
+        {
+          "country": "France",
+          "revenue_change": 58422.5
+        },
+        {
+          "country": "Japan",
+          "revenue_change": 24103.76
+        },
+        {
+          "country": "Spain",
+          "revenue_change": 20560.65
+        },
+        {
+          "country": "Germany",
+          "revenue_change": 19027.438999999984
+        }
+      ],
+      "largest_decreases": [
+        {
+          "country": "EIRE",
+          "revenue_change": -89515.48999999999
+        },
+        {
+          "country": "Denmark",
+          "revenue_change": -30682.750000000004
+        },
+        {
+          "country": "Sweden",
+          "revenue_change": -18934.060000000005
+        },
+        {
+          "country": "United Kingdom",
+          "revenue_change": -17088.07899999991
+        },
+        {
+          "country": "Greece",
+          "revenue_change": -9645.189999999999
+        }
+      ],
+      "interpretation": "Country-level revenue changes between observation windows.",
+      "caveat": "Observed activity in selected windows; not evidence of market entry or exit."
+    },
+    {
+      "title": "Country lifecycle transitions",
+      "new_countries": 3,
+      "continuing_countries": 34,
+      "inactive_countries": 6,
+      "interpretation": "Countries by observed positive standard-sales activity in the comparison windows.",
+      "caveat": "Labels describe observed activity, not proven market entry or exit."
+    },
+    {
+      "title": "Country transaction diagnostics",
+      "top_cancellation_countries": [
+        {
+          "country": "United Kingdom",
+          "cancellation_lines": 16349,
+          "cancellation_invoices": 7315
+        },
+        {
+          "country": "Germany",
+          "cancellation_lines": 899,
+          "cancellation_invoices": 306
+        },
+        {
+          "country": "EIRE",
+          "cancellation_lines": 510,
+          "cancellation_invoices": 180
+        }
+      ],
+      "interpretation": "Countries with the most cancellation transaction lines.",
+      "caveat": "Cancellation line counts and distinct cancellation invoice counts are reported separately."
+    }
+  ],
+  "findings": [
+    {
+      "title": "Total standard-sales revenue change",
+      "previous_revenue": 9041353.614,
+      "current_revenue": 9193083.664,
+      "absolute_change": 151730.05000000075,
+      "percentage_change": 1.678178472801415,
+      "interpretation": "Total standard-sales revenue changed between the two observation windows.",
+      "caveat": "December 2011 is excluded; comparison uses Jan-Nov periods only."
+    },
+    {
+      "title": "Revenue decomposition drivers",
+      "order_volume_contribution": -432773.69880130724,
+      "units_per_order_contribution": -123714.96796114587,
+      "asp_contribution": 708218.716762452,
+      "total_change": 151730.05000000075,
+      "reconciliation_verified": true,
+      "interpretation": "Revenue change decomposed into order volume, units per order, and ASP effects.",
+      "caveat": "ASP reflects price and product-mix effects, not pure price changes."
+    },
+    {
+      "title": "Merchandise revenue change",
+      "previous_merchandise_revenue": 8652405.534,
+      "current_merchandise_revenue": 8885277.724,
+      "absolute_change": 232872.18999999997,
+      "percentage_change": 2.691415573217398,
+      "quantity_contribution": -1311974.0956410158,
+      "asp_contribution": 177826.61564101581,
+      "assortment_contribution": 1367019.67,
+      "decomposition_reconciliation_verified": true,
+      "interpretation": "Merchandise revenue changed between the two observation windows.",
+      "caveat": "Product decomposition separates quantity, ASP, and assortment effects. It does not establish underlying behavioral or commercial causes."
+    },
+    {
+      "title": "Largest positive product contributors",
+      "contributors": [
+        {
+          "stock_code": "23166",
+          "description": "MEDIUM CERAMIC TOP STORAGE JAR",
+          "revenue_change": 81448.21,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "23084",
+          "description": "RABBIT NIGHT LIGHT",
+          "revenue_change": 57321.97,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "47566",
+          "description": "PARTY BUNTING",
+          "revenue_change": 49079.159999999996,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "23298",
+          "description": "SPOTTY BUNTING",
+          "revenue_change": 42417.97,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "22502",
+          "description": "PICNIC BASKET WICKER SMALL",
+          "revenue_change": 40795.979999999996,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "23203",
+          "description": "JUMBO BAG VINTAGE DOILY",
+          "revenue_change": 40716.200000000004,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "23284",
+          "description": "DOORMAT KEEP CALM AND COME IN",
+          "revenue_change": 36591.92,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "22720",
+          "description": "SET OF 3 CAKE TINS PANTRY DESIGN",
+          "revenue_change": 35662.57,
+          "product_status": "new"
+        },
+        {
+          "stock_code": "22960",
+          "description": "JAM MAKING SET WITH JARS",
+          "revenue_change": 31834.34,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "23199",
+          "description": "JUMBO BAG APPLES",
+          "revenue_change": 29903.15,
+          "product_status": "new"
+        }
+      ],
+      "interpretation": "Top products by positive revenue change.",
+      "caveat": "Contributors are ranked by revenue change; ties broken by StockCode ascending."
+    },
+    {
+      "title": "Largest negative product contributors",
+      "contributors": [
+        {
+          "stock_code": "85123A",
+          "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "revenue_change": -44332.48000000001,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "84347",
+          "description": "ROTATING SILVER ANGELS T-LIGHT HLDR",
+          "revenue_change": -23519.65,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "21843",
+          "description": "RED RETROSPOT CAKE STAND",
+          "revenue_change": -20877.549999999996,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "37503",
+          "description": "TEA TIME CAKE STAND IN GIFT BOX",
+          "revenue_change": -20824.13,
+          "product_status": "discontinued"
+        },
+        {
+          "stock_code": "48138",
+          "description": "DOORMAT UNION FLAG",
+          "revenue_change": -18217.33,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "84467",
+          "description": "ENGLISH ROSE DESIGN QUILTED THROW",
+          "revenue_change": -17397.76,
+          "product_status": "discontinued"
+        },
+        {
+          "stock_code": "21527",
+          "description": "RED RETROSPOT TRADITIONAL TEAPOT",
+          "revenue_change": -16093.04,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "22423",
+          "description": "REGENCY CAKESTAND 3 TIER",
+          "revenue_change": -15991.619999999995,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "21232",
+          "description": "STRAWBERRY CERAMIC TRINKET BOX",
+          "revenue_change": -15508.900000000001,
+          "product_status": "continuing"
+        },
+        {
+          "stock_code": "20914",
+          "description": "SET/5 RED RETROSPOT LID GLASS BOWLS",
+          "revenue_change": -15439.73,
+          "product_status": "continuing"
+        }
+      ],
+      "interpretation": "Top products by negative revenue change.",
+      "caveat": "Contributors are ranked by revenue change; ties broken by StockCode ascending."
+    },
+    {
+      "title": "Customer revenue movement",
+      "previous_identified_customer_revenue": 7833471.113999999,
+      "current_identified_customer_revenue": 7820501.224,
+      "absolute_change": -12969.889999998733,
+      "percentage_change": -0.1655701516128516,
+      "new_customer_revenue": 1490929.611,
+      "continuing_previous_revenue": 6635401.451,
+      "continuing_current_revenue": 6329571.613,
+      "continuing_revenue_change": -305829.83800000045,
+      "inactive_previous_revenue": 1198069.6630000002,
+      "transition_reconciliation_verified": true,
+      "interpretation": "Identified-customer revenue changed between the two observation windows.",
+      "caveat": "New means present in current window but not previous. Inactive means present in previous but not current. Neither proves actual acquisition or permanent churn."
+    },
+    {
+      "title": "Missing Customer ID revenue movement",
+      "previous_missing_customer_revenue": 1207882.5,
+      "current_missing_customer_revenue": 1372582.4400000013,
+      "absolute_change": 164699.94000000134,
+      "percentage_change": 13.635427287008575,
+      "share_of_total_previous_pct": 13.359531675983401,
+      "share_of_total_current_pct": 14.930598808482696,
+      "interpretation": "Revenue from transactions with missing Customer IDs changed between periods.",
+      "caveat": "Missing Customer ID records remain in overall standard-sales revenue but cannot be attributed to identified customers."
+    },
+    {
+      "title": "Customer population transitions",
+      "new_customers": 1572,
+      "continuing_customers": 2601,
+      "inactive_customers": 1551,
+      "interpretation": "Customer presence changed between observation windows.",
+      "caveat": "Inactive customers are not necessarily permanently churned; new customers may not be newly acquired."
+    },
+    {
+      "title": "Geographic revenue distribution",
+      "top_countries": [
+        {
+          "country": "United Kingdom",
+          "standard_revenue": 17454834.277
+        },
+        {
+          "country": "EIRE",
+          "standard_revenue": 659149.0
+        },
+        {
+          "country": "Netherlands",
+          "standard_revenue": 554039.74
+        },
+        {
+          "country": "Germany",
+          "standard_revenue": 425578.381
+        },
+        {
+          "country": "France",
+          "standard_revenue": 350654.18
+        }
+      ],
+      "interpretation": "Standard-sales revenue is concentrated in a small number of countries.",
+      "caveat": "Country attribution describes where revenue occurred; it is not a causal explanation of revenue change."
+    },
+    {
+      "title": "Largest country revenue changes",
+      "largest_increases": [
+        {
+          "country": "Australia",
+          "revenue_change": 106929.90999999999
+        },
+        {
+          "country": "France",
+          "revenue_change": 58422.5
+        },
+        {
+          "country": "Japan",
+          "revenue_change": 24103.76
+        },
+        {
+          "country": "Spain",
+          "revenue_change": 20560.65
+        },
+        {
+          "country": "Germany",
+          "revenue_change": 19027.438999999984
+        }
+      ],
+      "largest_decreases": [
+        {
+          "country": "EIRE",
+          "revenue_change": -89515.48999999999
+        },
+        {
+          "country": "Denmark",
+          "revenue_change": -30682.750000000004
+        },
+        {
+          "country": "Sweden",
+          "revenue_change": -18934.060000000005
+        },
+        {
+          "country": "United Kingdom",
+          "revenue_change": -17088.07899999991
+        },
+        {
+          "country": "Greece",
+          "revenue_change": -9645.189999999999
+        }
+      ],
+      "interpretation": "Country-level revenue changes between observation windows.",
+      "caveat": "Observed activity in selected windows; not evidence of market entry or exit."
+    },
+    {
+      "title": "Country lifecycle transitions",
+      "new_countries": 3,
+      "continuing_countries": 34,
+      "inactive_countries": 6,
+      "interpretation": "Countries by observed positive standard-sales activity in the comparison windows.",
+      "caveat": "Labels describe observed activity, not proven market entry or exit."
+    },
+    {
+      "title": "Country transaction diagnostics",
+      "top_cancellation_countries": [
+        {
+          "country": "United Kingdom",
+          "cancellation_lines": 16349,
+          "cancellation_invoices": 7315
+        },
+        {
+          "country": "Germany",
+          "cancellation_lines": 899,
+          "cancellation_invoices": 306
+        },
+        {
+          "country": "EIRE",
+          "cancellation_lines": 510,
+          "cancellation_invoices": 180
+        }
+      ],
+      "interpretation": "Countries with the most cancellation transaction lines.",
+      "caveat": "Cancellation line counts and distinct cancellation invoice counts are reported separately."
+    }
+  ],
+  "recommendations": [
+    {
+      "recommendation_id": "REC-01",
+      "title": "Evaluate Order Volume & Basket Size Incentives",
+      "supporting_finding": "Revenue decomposition drivers (Finding 2)",
+      "supporting_metric": {
+        "order_volume_contribution": -432773.69880130724,
+        "units_per_order_contribution": -123714.96796114587,
+        "asp_contribution": 708218.716762452
+      },
+      "evidence_observation": "Topline revenue growth (+1.68%) was sustained solely by higher ASP (+8.07%), while order volume contributed -£432,773.70 and units per order contributed -£123,714.97 to the revenue bridge.",
+      "proposed_action": "Propose controlled testing of minimum-order thresholds, multi-unit quantity tiers, or product bundles to evaluate whether order frequency and basket sizes can be stimulated without eroding average selling price.",
+      "target_kpi": "Distinct order count and units per order (basket depth).",
+      "validation_guardrail": "Test across a randomized sample of existing identified buyers to confirm that volume incentives do not trigger margin compression or bring forward demand unnaturally.",
+      "additional_data_required": "Cost of Goods Sold (COGS) to calculate unit gross margins; web traffic and cart abandonment analytics."
+    },
+    {
+      "recommendation_id": "REC-02",
+      "title": "Establish Structured Assortment Lifecycle Governance",
+      "supporting_finding": "Merchandise revenue change & Top positive contributors (Findings A, B)",
+      "supporting_metric": {
+        "assortment_contribution": 1367019.67,
+        "quantity_contribution": -1311974.0956410158,
+        "new_sku_count": 676
+      },
+      "evidence_observation": "Merchandise revenue was sustained by a +£1,367,019.67 assortment contribution from 676 new SKUs, which offset a -£1,311,974.10 volume contraction in continuing items. Several newly introduced items dominated top positive contributors.",
+      "proposed_action": "Propose introducing a 90-day post-launch SKU tracking framework to evaluate whether early demand for new product introductions translates into stable repeat reorders or fades quickly.",
+      "target_kpi": "90-day SKU repeat order rate and SKU sell-through volume.",
+      "validation_guardrail": "Do not assume early sales peaks represent permanent catalog pillars; monitor inventory commitments to avoid dead-stock accumulation when initial assortment novelty subsides.",
+      "additional_data_required": "Inventory stock-on-hand, supplier lead times, and minimum order quantities (MOQ)."
+    },
+    {
+      "recommendation_id": "REC-03",
+      "title": "Test Low-Friction Account Identification Mechanisms",
+      "supporting_finding": "Missing Customer ID revenue movement (Finding E)",
+      "supporting_metric": {
+        "unidentified_revenue_previous": 1207882.5,
+        "unidentified_revenue_current": 1372582.4400000013,
+        "unidentified_revenue_growth_pct": 13.635427287008575,
+        "current_unidentified_share_pct": 14.930598808482696
+      },
+      "evidence_observation": "Transactions with missing Customer IDs expanded by +13.64% to £1.37M, representing 14.93% of total standard sales, whereas identified customer revenue slightly contracted (-0.17%).",
+      "proposed_action": "Propose testing low-friction post-checkout identification prompts (e.g., automated digital receipts, order tracking links, or loyalty enrollment) to capture customer identifiers without interrupting the checkout path.",
+      "target_kpi": "Identified customer revenue share (% of total standard sales).",
+      "validation_guardrail": "Ensure identification prompts are non-intrusive and strictly post-purchase so as not to introduce conversion friction for customers who prefer anonymous transactions.",
+      "additional_data_required": "Checkout funnel session analytics, payment method breakdown, and guest checkout conversion logs."
+    },
+    {
+      "recommendation_id": "REC-04",
+      "title": "Conduct Operational Review of International Cancellations",
+      "supporting_finding": "Country transaction diagnostics & Country revenue changes (Findings 10, 12)",
+      "supporting_metric": {
+        "top_cancellation_markets": [
+          "United Kingdom",
+          "Germany",
+          "EIRE"
+        ],
+        "eire_revenue_change": -89515.48999999999
+      },
+      "evidence_observation": "Recorded cancellation lines are notable in international markets like Germany (899 lines) and EIRE (510 lines), while EIRE experienced the largest absolute country revenue decline (-£89,515.49).",
+      "proposed_action": "Propose auditing cross-border transaction logs in Germany and EIRE to determine whether recorded cancellations stem from clerical invoice adjustments, customs delays, tax issues, or shipping friction.",
+      "target_kpi": "Cancellation invoice ratio in key international corridors.",
+      "validation_guardrail": "Distinguish administrative billing corrections from physical fulfillment failures through sampling before implementing operational changes.",
+      "additional_data_required": "Cancellation reason codes, carrier tracking data, and customs/duties handling documentation."
+    }
+  ],
+  "data_limitations_and_interpretation_guardrails": {
+    "no_promotional_or_marketing_data": "The dataset does not record promotional campaigns, discount codes, advertising expenditure, or marketing channels. Average Selling Price (ASP) changes reflect gross prices and basket mix shifts; they cannot be attributed to specific pricing promotions.",
+    "no_demographic_or_persona_segmentation": "The data contains no demographic, firmographic, or persona attributes. Customer analyses are strictly limited to observed transaction behavior (orders, units, spend) and must not infer consumer lifestyles or buyer types.",
+    "no_comprehensive_product_hierarchy": "Products are identified by StockCode and Description only, without an authoritative category or department hierarchy. Conclusions must not claim department-wide trends without explicit categorization.",
+    "non_additive_dimensional_attributions": "The 3-factor Shapley decomposition is the sole mathematically complete explanation of total standard-sales change. Product assortment, customer transition, and geographic breakdowns are orthogonal, complementary views and must never be summed together or combined into the authoritative revenue bridge.",
+    "unidentified_customer_records": "Approximately 15% of standard-sales revenue lacks a Customer ID. These records cannot be linked to customer cohorts, repeat purchase frequency, or transition analysis, and are tracked separately.",
+    "observation_window_truncation": "Comparative analyses are strictly restricted to January 1 to December 1 for 2010 and 2011. December 2011 is truncated in the source workbook and is excluded to avoid time-boundary distortion.",
+    "cancellations_vs_physical_returns": "Cancellation records indicate negative transaction lines or cancellation invoices. Without warehouse inspection logs, they must not be assumed to represent physical inventory returns, damaged items, or customer dissatisfaction."
+  }
+}

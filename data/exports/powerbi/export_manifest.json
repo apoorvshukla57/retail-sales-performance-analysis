@@ -1,0 +1,32 @@
+{
+  "export_timestamp": "2026-11-19T09:25:49.138153+00:00",
+  "comparison_period": {
+    "previous_start": "2010-01-01",
+    "previous_end": "2010-12-01",
+    "current_start": "2011-01-01",
+    "current_end": "2011-12-01"
+  },
+  "files": [
+    {
+      "name": "revenue_decomposition.parquet",
+      "rows": 1
+    },
+    {
+      "name": "product_decomposition.parquet",
+      "rows": 4763
+    },
+    {
+      "name": "customer_transition.parquet",
+      "rows": 5724
+    },
+    {
+      "name": "customer_cohort.parquet",
+      "rows": 325
+    }
+  ],
+  "reconciliation": {
+    "revenue_change": 151730.05000000075,
+    "product_merchandise_change": 232872.18999999997,
+    "customer_transition_verified": true
+  }
+}

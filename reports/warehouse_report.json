@@ -1,5 +1,5 @@
 {
-    "database_path": "C:\\project_04\\retail-sales-performance-analysis\\warehouse.duckdb",
+    "database_path": "warehouse.duckdb",
     "fact_table_name": "fact_retail_transactions",
     "total_rows": 1044848,
     "distinct_invoice_count": 53628,

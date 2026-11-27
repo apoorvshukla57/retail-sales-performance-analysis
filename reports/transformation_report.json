@@ -91,9 +91,9 @@
         ],
         "stock_code_type_summary": {
             "merchandise": {
-                "row_count": 1039934,
-                "standard_sales_value": 19747513.388,
-                "merchandise_sales_value": 19747513.388
+                "row_count": 1039928,
+                "standard_sales_value": 19747513.388000004,
+                "merchandise_sales_value": 19747513.388000004
             },
             "manual": {
                 "row_count": 1403,
@@ -103,6 +103,11 @@
             "postage": {
                 "row_count": 3511,
                 "standard_sales_value": 435536.53,
+                "merchandise_sales_value": 0.0
+            },
+            "accounting_adjustment": {
+                "row_count": 6,
+                "standard_sales_value": 0.0,
                 "merchandise_sales_value": 0.0
             },
             "unclassified": {

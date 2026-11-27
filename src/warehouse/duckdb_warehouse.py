@@ -1,4 +1,4 @@
-﻿
+
 """DuckDB analytical warehouse for retail sales performance analysis.
 
 Builds a transactional DuckDB database containing a fact table and five
@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 
 FACT_TABLE_NAME = "fact_retail_transactions"
 
-VIEW_NAMES: list[str] = [
+BASE_VIEW_NAMES: list[str] = [
     "vw_monthly_sales_performance",
     "vw_country_sales_performance",
     "vw_product_sales_performance",
@@ -41,9 +41,17 @@ VIEW_NAMES: list[str] = [
     "vw_stock_code_type_summary",
 ]
 
+CUSTOMER_VIEW_NAMES: list[str] = [
+    "vw_customer_sales_performance",
+    "vw_monthly_customer_sales_performance",
+]
+
+VIEW_NAMES: list[str] = BASE_VIEW_NAMES + CUSTOMER_VIEW_NAMES
+
 DEFAULT_DB_PATH = "warehouse.duckdb"
 
 SPECIAL_STOCK_CODES = {
+    "B": "accounting_adjustment",
     "M": "manual",
     "DOT": "postage",
     "POST": "postage",
@@ -53,6 +61,7 @@ VALID_STOCK_CODE_TYPES = [
     "merchandise",
     "manual",
     "postage",
+    "accounting_adjustment",
     "unclassified",
 ]
 
@@ -411,6 +420,27 @@ def _compute_python_reconciliation(
         .reset_index()
     )
 
+    # Customer-level metrics for identified customers with standard sales
+    customer_standard = standard[standard["Customer ID"].notna()]
+    customer_metrics = {
+        "identified_customer_count": int(customer_standard["Customer ID"].nunique()),
+        "customer_standard_sales_revenue": float(customer_standard["standard_sales_value"].sum()),
+        "customer_distinct_orders": int(customer_standard["Invoice"].nunique()),
+        "customer_standard_sales_units": float(customer_standard["Quantity"].sum()),
+    }
+
+    # Monthly customer metrics for identified customers with standard sales
+    monthly_customer = (
+        customer_standard.groupby("sales_month")
+        .agg(
+            customer_revenue=("standard_sales_value", "sum"),
+            customer_orders=("Invoice", "nunique"),
+            customer_units=("Quantity", "sum"),
+            active_customer_count=("Customer ID", "nunique"),
+        )
+        .reset_index()
+    )
+
     return {
         "total_rows": int(total_rows),
         "standard_sales_value": float(
@@ -433,6 +463,8 @@ def _compute_python_reconciliation(
         "stock_code_type_summary": (
             stock_code_type_summary.to_dict("records")
         ),
+        "customer_metrics": customer_metrics,
+        "monthly_customer": monthly_customer.to_dict("records"),
     }
 
 
@@ -681,6 +713,43 @@ def _create_views(conn: duckdb.DuckDBPyConnection) -> None:
         ORDER BY stock_code_type
     """)
 
+    # 6. Customer sales performance
+    conn.execute(f"""
+        CREATE OR REPLACE VIEW vw_customer_sales_performance AS
+        SELECT
+            "Customer ID" AS customer_id,
+            SUM("standard_sales_value") AS standard_sales_revenue,
+            COUNT(DISTINCT "Invoice") AS standard_sales_order_count,
+            SUM("Quantity") AS standard_sales_units,
+            SUM("standard_sales_value") / NULLIF(COUNT(DISTINCT "Invoice"), 0) AS average_order_value,
+            SUM("Quantity") / NULLIF(COUNT(DISTINCT "Invoice"), 0)::DOUBLE AS units_per_order,
+            SUM("standard_sales_value") / NULLIF(SUM("Quantity"), 0) AS average_selling_price,
+            MIN("InvoiceDate") AS first_purchase_date,
+            MAX("InvoiceDate") AS last_purchase_date
+        FROM {FACT_TABLE_NAME}
+        WHERE "is_standard_sale" = true AND "Customer ID" IS NOT NULL
+        GROUP BY "Customer ID"
+        ORDER BY standard_sales_revenue DESC, customer_id ASC
+    """)
+
+    # 7. Monthly customer sales performance
+    conn.execute(f"""
+        CREATE OR REPLACE VIEW vw_monthly_customer_sales_performance AS
+        SELECT
+            date_trunc('month', "InvoiceDate")::DATE AS sales_month,
+            "Customer ID" AS customer_id,
+            SUM("standard_sales_value") AS standard_sales_revenue,
+            COUNT(DISTINCT "Invoice") AS standard_sales_order_count,
+            SUM("Quantity") AS standard_sales_units,
+            SUM("standard_sales_value") / NULLIF(COUNT(DISTINCT "Invoice"), 0) AS average_order_value,
+            SUM("Quantity") / NULLIF(COUNT(DISTINCT "Invoice"), 0)::DOUBLE AS units_per_order,
+            SUM("standard_sales_value") / NULLIF(SUM("Quantity"), 0) AS average_selling_price
+        FROM {FACT_TABLE_NAME}
+        WHERE "is_standard_sale" = true AND "Customer ID" IS NOT NULL
+        GROUP BY date_trunc('month', "InvoiceDate")::DATE, "Customer ID"
+        ORDER BY sales_month ASC, standard_sales_revenue DESC, customer_id ASC
+    """)
+
 
 # ---------------------------------------------------------------------
 # Reconciliation
@@ -870,6 +939,98 @@ def _verify_reconciliation(
                 row[f"{column}_python"],
             )
 
+    # Independent customer reconciliation
+    cm = metrics.get("customer_metrics", {})
+    sql_cust = conn.execute(f"""
+        SELECT
+            COUNT(DISTINCT customer_id) AS identified_customer_count,
+            COALESCE(SUM(standard_sales_revenue), 0.0) AS customer_standard_sales_revenue,
+            COALESCE(SUM(standard_sales_units), 0.0) AS customer_standard_sales_units
+        FROM vw_customer_sales_performance
+    """).fetchone()
+
+    sql_cust_orders = conn.execute(f"""
+        SELECT COUNT(DISTINCT "Invoice")
+        FROM {FACT_TABLE_NAME}
+        WHERE "is_standard_sale" = true AND "Customer ID" IS NOT NULL
+    """).fetchone()[0]
+
+    _assert_close("identified_customer_count", sql_cust[0], cm.get("identified_customer_count", 0))
+    _assert_close("customer_standard_sales_revenue", sql_cust[1], cm.get("customer_standard_sales_revenue", 0.0))
+    _assert_close("customer_standard_sales_units", sql_cust[2], cm.get("customer_standard_sales_units", 0.0))
+    _assert_close("customer_distinct_orders", sql_cust_orders, cm.get("customer_distinct_orders", 0))
+
+    # Monthly customer reconciliation
+    sql_monthly_cust_view = conn.execute(f"""
+        SELECT
+            date_trunc('month', "InvoiceDate")::DATE AS sales_month,
+            COALESCE(SUM("standard_sales_value"), 0.0) AS customer_revenue,
+            COUNT(DISTINCT "Invoice") AS customer_orders,
+            COALESCE(SUM("Quantity"), 0.0) AS customer_units
+        FROM {FACT_TABLE_NAME}
+        WHERE "is_standard_sale" = true AND "Customer ID" IS NOT NULL
+        GROUP BY date_trunc('month', "InvoiceDate")::DATE
+        ORDER BY sales_month
+    """).df()
+
+    python_monthly_cust = pd.DataFrame(metrics.get("monthly_customer", []))
+
+    if python_monthly_cust.empty and sql_monthly_cust_view.empty:
+        pass
+    elif python_monthly_cust.empty or sql_monthly_cust_view.empty:
+        raise ValueError(
+            "reconciliation failed: monthly customer view month count mismatch. "
+            f"python={len(python_monthly_cust)}, sql={len(sql_monthly_cust_view)}"
+        )
+    else:
+        py_m_cust = python_monthly_cust.copy()
+        py_m_cust["sales_month"] = pd.to_datetime(py_m_cust["sales_month"]).dt.date
+        sql_m_cust = sql_monthly_cust_view.copy()
+        sql_m_cust["sales_month"] = pd.to_datetime(sql_m_cust["sales_month"]).dt.date
+
+        py_months = set(py_m_cust["sales_month"])
+        sql_months = set(sql_m_cust["sales_month"])
+
+        if py_months != sql_months:
+            missing_in_sql = py_months - sql_months
+            missing_in_py = sql_months - py_months
+            raise ValueError(
+                "reconciliation failed: monthly customer view month sets differ. "
+                f"missing_in_sql={sorted(missing_in_sql)}, missing_in_python={sorted(missing_in_py)}"
+            )
+
+        m_comp = py_m_cust.merge(
+            sql_m_cust,
+            on="sales_month",
+            suffixes=("_python", "_sql"),
+            how="outer",
+            validate="one_to_one",
+        )
+
+        if len(m_comp) != len(py_m_cust):
+            raise ValueError(
+                "reconciliation failed: monthly customer view row count mismatch. "
+                f"python={len(py_m_cust)}, merged={len(m_comp)}"
+            )
+
+        for _, row in m_comp.iterrows():
+            month_str = str(row["sales_month"])
+            _assert_close(
+                f"monthly_customer.{month_str}.customer_revenue",
+                row["customer_revenue_sql"],
+                row["customer_revenue_python"],
+            )
+            _assert_close(
+                f"monthly_customer.{month_str}.customer_orders",
+                row["customer_orders_sql"],
+                row["customer_orders_python"],
+            )
+            _assert_close(
+                f"monthly_customer.{month_str}.customer_units",
+                row["customer_units_sql"],
+                row["customer_units_python"],
+            )
+
     return True
 
 
@@ -962,6 +1123,15 @@ def build_duckdb_warehouse(
             for item in python_metrics["stock_code_type_summary"]
         }
 
+        # Customer reconciliation report
+        cm = python_metrics.get("customer_metrics", {})
+        customer_reconciliation = {
+            "identified_customer_count": int(cm.get("identified_customer_count", 0)),
+            "customer_standard_sales_revenue": float(cm.get("customer_standard_sales_revenue", 0.0)),
+            "customer_distinct_orders": int(cm.get("customer_distinct_orders", 0)),
+            "customer_standard_sales_units": float(cm.get("customer_standard_sales_units", 0.0)),
+        }
+
         report = {
             "database_path": db_path_str,
             "fact_table_name": FACT_TABLE_NAME,
@@ -992,6 +1162,7 @@ def build_duckdb_warehouse(
             "stock_code_type_reconciliation": (
                 stock_code_type_reconciliation
             ),
+            "customer_reconciliation": customer_reconciliation,
             "reconciled": bool(reconciled),
         }
 

@@ -281,6 +281,75 @@ def test_non_numeric_quantity_raises_error(transaction_data):
 
 
 @pytest.fixture
+def accounting_adjustment_data():
+    """Create records with B stock code (accounting adjustment)."""
+    return pd.DataFrame(
+        {
+            "Invoice": [
+                "A301",
+                "A302",
+            ],
+            "StockCode": [
+                "B",
+                "B",
+            ],
+            "Description": [
+                "Adjust bad debt",
+                "Adjust bad debt",
+            ],
+            "Quantity": pd.Series(
+                [1, 2],
+                dtype="Int64",
+            ),
+            "Price": [
+                100.0,
+                50.0,
+            ],
+        }
+    )
+
+
+def test_accounting_adjustment_stock_code_classification(
+    accounting_adjustment_data,
+):
+    """B stock code must be classified as accounting_adjustment type."""
+    result = classify_transactions(accounting_adjustment_data)
+
+    assert result["stock_code_type"].tolist() == [
+        "accounting_adjustment",
+        "accounting_adjustment",
+    ]
+    # Accounting adjustment takes precedence over standard_sale
+    assert result["is_standard_sale"].tolist() == [False, False]
+    assert result["is_merchandise_sale"].tolist() == [False, False]
+
+
+def test_accounting_adjustment_excluded_from_merchandise_reporting(
+    accounting_adjustment_data,
+):
+    """B records must not contribute to merchandise quantities or values."""
+    result, _ = prepare_analytical_data(accounting_adjustment_data)
+
+    assert result["standard_sales_value"].tolist() == [0.0, 0.0]
+    assert result["merchandise_quantity"].tolist() == [0, 0]
+    assert result["merchandise_sales_value"].tolist() == [0.0, 0.0]
+
+
+def test_accounting_adjustment_summary_counts_and_values(
+    accounting_adjustment_data,
+):
+    """Classification summary must include accounting_adjustment stock code type."""
+    _, summary = prepare_analytical_data(accounting_adjustment_data)
+
+    assert summary["stock_code_types"]["accounting_adjustment"]["row_count"] == 2
+    assert summary["stock_code_types"]["merchandise"]["row_count"] == 0
+    assert summary["merchandise_sale_line_count"] == 0
+    assert summary["total_standard_sales_value"] == pytest.approx(0.0)
+    assert summary["total_merchandise_quantity"] == pytest.approx(0.0)
+    assert summary["total_merchandise_sales_value"] == pytest.approx(0.0)
+
+
+@pytest.fixture
 def stock_code_data():
     """Create standard sales covering merchandise and special stock codes."""
     return pd.DataFrame(

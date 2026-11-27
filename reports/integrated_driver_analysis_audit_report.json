@@ -1,0 +1,15 @@
+{
+  "audit_status": "completed",
+  "validation_checks": {
+    "revenue_reconciliation_identity": true,
+    "shapley_decomposition": true,
+    "product_decomposition": true,
+    "customer_transition": true,
+    "country_outputs_present": true,
+    "country_decomposition": true,
+    "findings_count": true,
+    "no_double_counting": true
+  },
+  "failed_checks": [],
+  "overall_validation_status": true
+}

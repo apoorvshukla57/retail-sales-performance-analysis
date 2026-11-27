@@ -1,0 +1,583 @@
+{
+  "audit_status": "completed",
+  "overall_validation_status": "passed",
+  "validation_checks": {
+    "annual_2010_metrics": true,
+    "annual_2010_weighted_asp": true,
+    "annual_2011_metrics": true,
+    "annual_2011_weighted_asp": true,
+    "product_level_completeness": true,
+    "product_level_uniqueness": true,
+    "product_level_numeric_reconciliation": true,
+    "product_level_aggregate_reconciliation": true,
+    "lifecycle_classification": true,
+    "revenue_decomposition_python": true,
+    "revenue_decomposition_duckdb": true,
+    "revenue_decomposition_product_level": true,
+    "rankings_case_sensitive_top_10": true,
+    "rankings_case_sensitive_top_20": true,
+    "rankings_case_sensitive_concentration": true,
+    "rankings_uppercase_top_10": true,
+    "rankings_uppercase_top_20": true,
+    "rankings_uppercase_total_revenue": true,
+    "rankings_uppercase_top10_revenue_and_share": true,
+    "rankings_uppercase_top20_revenue_and_share": true,
+    "rankings_deterministic_tie_breaking": true
+  },
+  "failed_checks": [],
+  "period_definitions": {
+    "period_2010": {
+      "start": "2010-01-01",
+      "end": "2010-12-01",
+      "description": "January-November 2010"
+    },
+    "period_2011": {
+      "start": "2011-01-01",
+      "end": "2011-12-01",
+      "description": "January-November 2011"
+    }
+  },
+  "annual_metric_reconciliation": {
+    "period_2010": {
+      "python": {
+        "merchandise_revenue": 8652405.534,
+        "merchandise_units": 5218554.0,
+        "distinct_orders": 18153,
+        "merchandise_sale_lines": 443730,
+        "weighted_asp": 1.6580082402136684
+      },
+      "duckdb": {
+        "merchandise_revenue": 8652405.534,
+        "merchandise_units": 5218554.0,
+        "distinct_orders": 18153,
+        "merchandise_sale_lines": 443730,
+        "weighted_asp": 1.6580082402136684
+      },
+      "reconciliation": {
+        "merchandise_revenue": {
+          "metric": "merchandise_revenue",
+          "python": 8652405.534,
+          "duckdb": 8652405.534,
+          "absolute_diff": 0.0,
+          "relative_diff_pct": 0.0,
+          "reconciled": true
+        },
+        "merchandise_units": {
+          "metric": "merchandise_units",
+          "python": 5218554.0,
+          "duckdb": 5218554.0,
+          "absolute_diff": 0.0,
+          "relative_diff_pct": 0.0,
+          "reconciled": true
+        },
+        "distinct_orders": {
+          "metric": "distinct_orders",
+          "python": 18153,
+          "duckdb": 18153,
+          "absolute_diff": 0,
+          "relative_diff_pct": 0.0,
+          "reconciled": true
+        },
+        "merchandise_sale_lines": {
+          "metric": "merchandise_sale_lines",
+          "python": 443730,
+          "duckdb": 443730,
+          "absolute_diff": 0,
+          "relative_diff_pct": 0.0,
+          "reconciled": true
+        }
+      }
+    },
+    "period_2011": {
+      "python": {
+        "merchandise_revenue": 8885277.724,
+        "merchandise_units": 4905242.0,
+        "distinct_orders": 17421,
+        "merchandise_sale_lines": 461583,
+        "weighted_asp": 1.8113841730948237
+      },
+      "duckdb": {
+        "merchandise_revenue": 8885277.724,
+        "merchandise_units": 4905242.0,
+        "distinct_orders": 17421,
+        "merchandise_sale_lines": 461583,
+        "weighted_asp": 1.8113841730948237
+      },
+      "reconciliation": {
+        "merchandise_revenue": {
+          "metric": "merchandise_revenue",
+          "python": 8885277.724,
+          "duckdb": 8885277.724,
+          "absolute_diff": 0.0,
+          "relative_diff_pct": 0.0,
+          "reconciled": true
+        },
+        "merchandise_units": {
+          "metric": "merchandise_units",
+          "python": 4905242.0,
+          "duckdb": 4905242.0,
+          "absolute_diff": 0.0,
+          "relative_diff_pct": 0.0,
+          "reconciled": true
+        },
+        "distinct_orders": {
+          "metric": "distinct_orders",
+          "python": 17421,
+          "duckdb": 17421,
+          "absolute_diff": 0,
+          "relative_diff_pct": 0.0,
+          "reconciled": true
+        },
+        "merchandise_sale_lines": {
+          "metric": "merchandise_sale_lines",
+          "python": 461583,
+          "duckdb": 461583,
+          "absolute_diff": 0,
+          "relative_diff_pct": 0.0,
+          "reconciled": true
+        }
+      }
+    }
+  },
+  "product_level_reconciliation": {
+    "stockcode_counts": {
+      "python": 4763,
+      "duckdb": 4763,
+      "common": 4763,
+      "missing_in_python": 0,
+      "missing_in_duckdb": 0,
+      "missing_in_python_codes": [],
+      "missing_in_duckdb_codes": []
+    },
+    "duplicate_stockcodes": {
+      "python": 0,
+      "duckdb": 0
+    },
+    "numeric_mismatches": [],
+    "total_mismatches": 0,
+    "aggregate_reconciliation": {
+      "total_merchandise_revenue": {
+        "metric": "total_merchandise_revenue",
+        "python": 17537683.257999998,
+        "duckdb": 17537683.257999998,
+        "absolute_diff": 0.0,
+        "relative_diff_pct": 0.0,
+        "reconciled": true
+      },
+      "total_merchandise_units": {
+        "metric": "total_merchandise_units",
+        "python": 10123796.0,
+        "duckdb": 10123796.0,
+        "absolute_diff": 0.0,
+        "relative_diff_pct": 0.0,
+        "reconciled": true
+      }
+    }
+  },
+  "lifecycle_classification": {
+    "python_counts": {
+      "continuing": 3145,
+      "discontinued": 942,
+      "new": 676
+    },
+    "duckdb_counts": {
+      "continuing": 3145,
+      "discontinued": 942,
+      "new": 676
+    },
+    "classification_mismatches": [],
+    "total_mismatches": 0
+  },
+  "revenue_decomposition": {
+    "python_decomposition": {
+      "quantity_contribution": -1311974.0956410158,
+      "average_selling_price_contribution": 177826.61564101581,
+      "assortment_contribution": 1367019.67,
+      "total_revenue_change": 232872.18999999997,
+      "total_explained": 232872.18999999994,
+      "reconciled": true
+    },
+    "duckdb_decomposition": {
+      "quantity_contribution": -1311974.0956410158,
+      "average_selling_price_contribution": 177826.61564101692,
+      "assortment_contribution": 1367019.6699999995,
+      "total_revenue_change": 232872.1900000011,
+      "total_explained": 232872.19000000064,
+      "reconciled": true
+    },
+    "product_level_reconciliation": {
+      "python_reconciled_count": 4763,
+      "python_total_products": 4763,
+      "duckdb_reconciled_count": 4763,
+      "duckdb_total_products": 4763,
+      "duckdb_unreconciled_codes": []
+    },
+    "zero_edge_cases": {
+      "python_zero_prev_revenue_continuing": 0,
+      "python_zero_curr_revenue_continuing": 0,
+      "duckdb_zero_prev_revenue_continuing": 0,
+      "duckdb_zero_curr_revenue_continuing": 0
+    }
+  },
+  "rankings_concentration": {
+    "comparison_scope": {
+      "period_2010": {
+        "start": "2010-01-01",
+        "end": "2010-12-01",
+        "note": "inclusive start, exclusive end"
+      },
+      "period_2011": {
+        "start": "2011-01-01",
+        "end": "2011-12-01",
+        "note": "inclusive start, exclusive end"
+      },
+      "python_comparison_rows": 931613,
+      "duckdb_merchandise_products": 4763
+    },
+    "top_10": {
+      "python_codes": [
+        "22423",
+        "85123A",
+        "85099B",
+        "47566",
+        "84879",
+        "22086",
+        "23166",
+        "22386",
+        "22197",
+        "79321"
+      ],
+      "duckdb_codes": [
+        "22423",
+        "85123A",
+        "85099B",
+        "47566",
+        "84879",
+        "22086",
+        "23166",
+        "22386",
+        "22197",
+        "79321"
+      ],
+      "match": true
+    },
+    "top_20": {
+      "python_codes": [
+        "22423",
+        "85123A",
+        "85099B",
+        "47566",
+        "84879",
+        "22086",
+        "23166",
+        "22386",
+        "22197",
+        "79321",
+        "20725",
+        "85099F",
+        "48138",
+        "22502",
+        "20685",
+        "21621",
+        "84347",
+        "23084",
+        "21931",
+        "21843"
+      ],
+      "duckdb_codes": [
+        "22423",
+        "85123A",
+        "85099B",
+        "47566",
+        "84879",
+        "22086",
+        "23166",
+        "22386",
+        "22197",
+        "79321",
+        "20725",
+        "85099F",
+        "48138",
+        "22502",
+        "20685",
+        "21621",
+        "84347",
+        "23084",
+        "21931",
+        "21843"
+      ],
+      "match": true
+    },
+    "concentration": {
+      "python_top10_share_pct": 7.646627894184767,
+      "duckdb_top10_share_pct": 7.646627894184769,
+      "match_top10": true,
+      "python_top20_share_pct": 11.090344724482193,
+      "duckdb_top20_share_pct": 11.090344724482193,
+      "match_top20": true,
+      "python_top10_revenue": 1341041.38,
+      "duckdb_top10_revenue": 1341041.3800000004,
+      "python_top20_revenue": 1944989.5299999998,
+      "duckdb_top20_revenue": 1944989.5299999998,
+      "comparison_period_total_revenue": 17537683.258
+    },
+    "uppercase_normalization_diagnostic": {
+      "normalization_rule": "UPPER(StockCode), matching Power BI normalization",
+      "python_normalized_product_count": 4606,
+      "duckdb_normalized_product_count": 4606,
+      "case_variant_group_count": 157,
+      "top_10": {
+        "python_codes": [
+          "22423",
+          "85123A",
+          "85099B",
+          "47566",
+          "84879",
+          "22086",
+          "23166",
+          "22386",
+          "22197",
+          "79321"
+        ],
+        "duckdb_codes": [
+          "22423",
+          "85123A",
+          "85099B",
+          "47566",
+          "84879",
+          "22086",
+          "23166",
+          "22386",
+          "22197",
+          "79321"
+        ],
+        "match": true
+      },
+      "top_20": {
+        "python_codes": [
+          "22423",
+          "85123A",
+          "85099B",
+          "47566",
+          "84879",
+          "22086",
+          "23166",
+          "22386",
+          "22197",
+          "79321",
+          "20725",
+          "85099F",
+          "48138",
+          "22502",
+          "20685",
+          "21621",
+          "84347",
+          "23084",
+          "21931",
+          "21843"
+        ],
+        "duckdb_codes": [
+          "22423",
+          "85123A",
+          "85099B",
+          "47566",
+          "84879",
+          "22086",
+          "23166",
+          "22386",
+          "22197",
+          "79321",
+          "20725",
+          "85099F",
+          "48138",
+          "22502",
+          "20685",
+          "21621",
+          "84347",
+          "23084",
+          "21931",
+          "21843"
+        ],
+        "match": true
+      },
+      "revenue_reconciliation": {
+        "python_total_revenue": 17537683.258,
+        "duckdb_total_revenue": 17537683.258,
+        "total_revenue_match": true
+      },
+      "concentration": {
+        "python_top10_revenue": 1345639.06,
+        "duckdb_top10_revenue": 1345639.0600000005,
+        "python_top10_share_pct": 7.672843899642061,
+        "duckdb_top10_share_pct": 7.672843899642063,
+        "top10_revenue_match": true,
+        "top10_share_match": true,
+        "python_top20_revenue": 1950507.43,
+        "duckdb_top20_revenue": 1950507.4299999997,
+        "python_top20_share_pct": 11.121807831204016,
+        "duckdb_top20_share_pct": 11.121807831204016,
+        "top20_revenue_match": true,
+        "top20_share_match": true
+      }
+    },
+    "deterministic_ordering": {
+      "equal_revenue_groups_found": 100,
+      "sample_groups": {
+        "12.72": {
+          "codes": [
+            "35004p",
+            "47567b",
+            "85157",
+            "DCGS0037",
+            "DCGS0070",
+            "DCGS0075"
+          ],
+          "alphabetically_sorted": true
+        },
+        "5.06": {
+          "codes": [
+            "10002R",
+            "21853",
+            "21858",
+            "72740B",
+            "85124b",
+            "DCGS0041"
+          ],
+          "alphabetically_sorted": true
+        },
+        "8.47": {
+          "codes": [
+            "84796b",
+            "85035a",
+            "85035c",
+            "85036b",
+            "DCGS0068"
+          ],
+          "alphabetically_sorted": true
+        },
+        "7.5": {
+          "codes": [
+            "17091F",
+            "46037A",
+            "82011E",
+            "84876C",
+            "90025A"
+          ],
+          "alphabetically_sorted": true
+        },
+        "22.5": {
+          "codes": [
+            "37477C",
+            "51012C",
+            "90176E",
+            "90189B"
+          ],
+          "alphabetically_sorted": true
+        }
+      }
+    }
+  },
+  "stockcode_23843_investigation": {
+    "found": true,
+    "python_analytical": {
+      "row_count": 2,
+      "invoices": [
+        "581483",
+        "C581484"
+      ],
+      "invoice_dates": [
+        "2011-12-09",
+        "2011-12-09"
+      ],
+      "quantities": [
+        80995,
+        -80995
+      ],
+      "prices": [
+        2.08,
+        2.08
+      ],
+      "line_values": [
+        168469.6,
+        -168469.6
+      ],
+      "descriptions": [
+        "PAPER CRAFT , LITTLE BIRDIE",
+        "PAPER CRAFT , LITTLE BIRDIE"
+      ],
+      "is_merchandise_sale": [
+        true,
+        false
+      ],
+      "merchandise_quantities": [
+        80995,
+        0
+      ],
+      "merchandise_sales_values": [
+        168469.6,
+        0.0
+      ],
+      "stock_code_type": [
+        "merchandise",
+        "merchandise"
+      ],
+      "transaction_category": [
+        "standard_sale",
+        "cancellation_invoice"
+      ]
+    },
+    "duckdb_fact_table": {
+      "row_count": 2,
+      "invoices": [
+        "581483",
+        "C581484"
+      ],
+      "invoice_dates": [
+        "2011-12-09",
+        "2011-12-09"
+      ],
+      "quantities": [
+        80995,
+        -80995
+      ],
+      "prices": [
+        2.08,
+        2.08
+      ],
+      "line_values": [
+        168469.6,
+        -168469.6
+      ],
+      "descriptions": [
+        "PAPER CRAFT , LITTLE BIRDIE",
+        "PAPER CRAFT , LITTLE BIRDIE"
+      ],
+      "is_merchandise_sale": [
+        true,
+        false
+      ],
+      "merchandise_quantities": [
+        80995,
+        0
+      ],
+      "merchandise_sales_values": [
+        168469.6,
+        0.0
+      ],
+      "stock_code_type": [
+        "merchandise",
+        "merchandise"
+      ],
+      "transaction_category": [
+        "standard_sale",
+        "cancellation_invoice"
+      ]
+    },
+    "impact": {
+      "is_merchandise_sale": true,
+      "total_merchandise_quantity": 80995.0,
+      "total_merchandise_revenue": 168469.6,
+      "single_line_80995_units": 80995.0
+    }
+  }
+}
